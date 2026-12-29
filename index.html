@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Spark Comet Stormweaver — Post-Dominion Fix Guide (PoE 2 1.0)</title>
+<meta name="description" content="Interactive Path of Exile 2 (1.0) Spark Comet Stormweaver audit and Dominion fix guide: 6pt/8pt Ascendancy map, Dominion & Cold Res lab, passive tree diff, CoEA skill order, and CI gear roadmap." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --abyss: #0b111a;
+    --chamber: #121b28;
+    --elevated: #172334;
+    --inset: #0e1621;
+    --line: rgba(148, 184, 218, 0.14);
+    --line-strong: rgba(148, 184, 218, 0.28);
+    --ink: #eef3f8;
+    --ink-soft: #a4b7cd;
+    --ink-dim: #6f859e;
+    --frost: #7cd4f8;
+    --frost-soft: rgba(124, 212, 248, 0.13);
+    --amber: #e2b86b;
+    --amber-soft: rgba(226, 184, 107, 0.14);
+    --violet: #a78bfa;
+    --violet-soft: rgba(167, 139, 250, 0.15);
+    --ember: #ef6461;
+    --ember-soft: rgba(239, 100, 97, 0.14);
+    --jade: #34d399;
+    --jade-soft: rgba(52, 211, 153, 0.14);
+    --font-display: 'Cinzel', Georgia, serif;
+    --font-body: 'DM Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html {
+    scroll-behavior: smooth;
+    background: var(--abyss);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.58;
+    font-variant-numeric: tabular-nums;
+  }
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse 75% 38% at 18% -8%, rgba(124, 212, 248, 0.10), transparent 65%),
+      radial-gradient(ellipse 55% 32% at 86% 2%, rgba(226, 184, 107, 0.07), transparent 62%),
+      var(--abyss);
+    padding-bottom: 84px;
+  }
+  a { color: var(--frost); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button { font-family: inherit; }
+  :focus-visible { outline: 2px solid var(--frost); outline-offset: 2px; }
+
+  /* Sticky Top Bar */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(11, 17, 26, 0.90);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    max-width: 1200px; margin: 0 auto; padding: 12px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .brand {
+    display: flex; align-items: baseline; gap: 12px;
+  }
+  .brand-title {
+    font-family: var(--font-display); font-size: 16px; font-weight: 700;
+    color: var(--ink); letter-spacing: 0.02em;
+  }
+  .brand-tag {
+    font-size: 12.5px; color: var(--amber); font-weight: 500;
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
+  }
+  .nav-links a {
+    padding: 6px 11px; border-radius: 6px; font-size: 13.5px; font-weight: 500;
+    color: var(--ink-soft); transition: background 0.15s, color 0.15s;
+  }
+  .nav-links a:hover { background: rgba(124, 212, 248, 0.08); color: var(--ink); text-decoration: none; }
+  .top-actions { display: flex; align-items: center; gap: 10px; }
+  .progress-pill {
+    font-size: 12.5px; font-weight: 600; color: var(--jade);
+    background: var(--jade-soft); border: 1px solid rgba(52, 211, 153, 0.28);
+    padding: 5px 11px; border-radius: 999px;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 7px 13px; border-radius: 7px; font-size: 13px; font-weight: 600;
+    border: 1px solid var(--line-strong); background: var(--elevated); color: var(--ink);
+    cursor: pointer; transition: background 0.15s, border-color 0.15s;
+  }
+  .btn:hover { background: #1e2e44; border-color: var(--frost); }
+  .btn-frost {
+    background: rgba(124, 212, 248, 0.14); border-color: rgba(124, 212, 248, 0.42); color: #dff4fe;
+  }
+  .btn-frost:hover { background: rgba(124, 212, 248, 0.24); }
+  .btn-amber {
+    background: rgba(226, 184, 107, 0.14); border-color: rgba(226, 184, 107, 0.42); color: #f8e5be;
+  }
+  .btn-amber:hover { background: rgba(226, 184, 107, 0.24); }
+
+  /* Layout Container */
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  section { padding-top: 56px; scroll-margin-top: 68px; }
+  .sec-head {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap;
+    padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 24px;
+  }
+  .sec-head h2 {
+    font-family: var(--font-display); font-size: 24px; font-weight: 700;
+    color: var(--ink); letter-spacing: 0.015em; line-height: 1.2;
+  }
+  .sec-head p {
+    max-width: 66ch; color: var(--ink-soft); font-size: 14.5px; margin-top: 6px;
+  }
+
+  /* Hero */
+  .hero {
+    padding-top: 40px; padding-bottom: 12px;
+    display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 36px; align-items: start;
+  }
+  .hero h1 {
+    font-family: var(--font-display); font-size: clamp(30px, 4vw, 44px);
+    font-weight: 700; line-height: 1.12; color: var(--ink); letter-spacing: 0.01em;
+  }
+  .hero-lead {
+    margin-top: 16px; max-width: 62ch; color: var(--ink-soft); font-size: 15.5px; line-height: 1.65;
+  }
+  .hero-lead strong { color: var(--ink); font-weight: 600; }
+  .hero-actions {
+    margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px;
+  }
+  .hero-meta {
+    margin-top: 18px; font-size: 13px; color: var(--ink-dim);
+    display: flex; flex-wrap: wrap; gap: 18px;
+  }
+
+  /* Vital Telemetry Board */
+  .vitals {
+    background: var(--chamber); border: 1px solid var(--line);
+    border-radius: 10px; overflow: hidden;
+  }
+  .vitals-header {
+    padding: 12px 16px; background: var(--inset); border-bottom: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; font-weight: 600; color: var(--ink-soft);
+  }
+  .vital-row {
+    display: grid; grid-template-columns: 118px 1fr auto; gap: 12px; align-items: center;
+    padding: 13px 16px; border-bottom: 1px solid var(--line);
+  }
+  .vital-row:last-child { border-bottom: none; }
+  .vital-label { font-size: 13px; color: var(--ink-soft); font-weight: 500; }
+  .vital-val { font-size: 14px; font-weight: 600; color: var(--ink); }
+  .vital-sub { display: block; font-size: 12.5px; font-weight: 400; color: var(--ink-dim); margin-top: 1px; }
+  .pill {
+    display: inline-block; font-size: 12px; font-weight: 600;
+    padding: 3px 9px; border-radius: 5px; white-space: nowrap;
+  }
+  .pill-bad { background: var(--ember-soft); color: #ffb3b1; border: 1px solid rgba(239, 100, 97, 0.35); }
+  .pill-warn { background: var(--amber-soft); color: #f6d899; border: 1px solid rgba(226, 184, 107, 0.35); }
+  .pill-ok { background: var(--jade-soft); color: #9df2cf; border: 1px solid rgba(52, 211, 153, 0.35); }
+  .pill-frost { background: var(--frost-soft); color: #c7ecfd; border: 1px solid rgba(124, 212, 248, 0.32); }
+  .pill-violet { background: var(--violet-soft); color: #d8c7ff; border: 1px solid rgba(167, 139, 250, 0.32); }
+
+  /* Checklist Section */
+  .check-progress-wrap {
+    display: flex; align-items: center; gap: 14px; margin-bottom: 20px;
+  }
+  .bar-track {
+    flex: 1; height: 8px; background: var(--inset); border-radius: 999px;
+    overflow: hidden; border: 1px solid var(--line);
+  }
+  .bar-fill {
+    height: 100%; background: linear-gradient(90deg, var(--frost), var(--jade));
+    width: 0%; transition: width 0.25s ease;
+  }
+  .check-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  }
+  .check-col {
+    background: var(--chamber); border: 1px solid var(--line); border-radius: 10px; padding: 18px;
+  }
+  .check-col-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--line);
+  }
+  .check-col-head h3 { font-size: 15px; font-weight: 700; color: var(--ink); }
+  .check-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .check-item {
+    display: flex; align-items: flex-start; gap: 10px; padding: 9px 10px;
+    border-radius: 7px; background: var(--inset); border: 1px solid transparent;
+    cursor: pointer; transition: border-color 0.15s, opacity 0.15s;
+  }
+  .check-item:hover { border-color: var(--line-strong); }
+  .check-item input {
+    margin-top: 3px; width: 16px; height: 16px; accent-color: var(--jade); cursor: pointer; flex-shrink: 0;
+  }
+  .check-item.done { opacity: 0.48; }
+  .check-item.done .ci-title { text-decoration: line-through; }
+  .ci-num {
+    font-size: 12px; font-weight: 700; color: var(--amber); margin-right: 4px;
+  }
+  .ci-title { font-size: 13.5px; font-weight: 600; color: var(--ink); line-height: 1.35; }
+  .ci-note { font-size: 12.5px; color: var(--ink-soft); margin-top: 3px; line-height: 1.42; }
+
+  /* Ascendancy Section */
+  .seg-controls {
+    display: inline-flex; background: var(--inset); border: 1px solid var(--line);
+    border-radius: 8px; padding: 4px; gap: 4px; flex-wrap: wrap;
+  }
+  .seg-btn {
+    border: none; background: transparent; color: var(--ink-soft);
+    padding: 7px 14px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .seg-btn:hover { color: var(--ink); }
+  .seg-btn.active { background: var(--elevated); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-strong); }
+  .seg-btn.active[data-mode="broken"] { color: #ffb3b1; box-shadow: inset 0 0 0 1px rgba(239, 100, 97, 0.45); }
+  .seg-btn.active[data-mode="fixed6"] { color: #c7ecfd; box-shadow: inset 0 0 0 1px rgba(124, 212, 248, 0.45); }
+  .seg-btn.active[data-mode="target8"] { color: #9df2cf; box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.45); }
+
+  .asc-grid {
+    display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 24px; align-items: stretch;
+  }
+  .asc-canvas-box {
+    position: relative; background: radial-gradient(circle at 50% 62%, #152236 0%, #0c131e 100%);
+    border: 1px solid var(--line); border-radius: 10px; min-height: 410px; overflow: hidden;
+  }
+  #asc-svg { width: 100%; height: 100%; min-height: 410px; display: block; }
+  .asc-legend {
+    position: absolute; bottom: 12px; left: 12px; right: 12px;
+    display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;
+    background: rgba(11, 17, 26, 0.86); border: 1px solid var(--line);
+    border-radius: 7px; padding: 7px 12px; font-size: 12px; color: var(--ink-soft);
+  }
+  .asc-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+  .asc-panel {
+    background: var(--chamber); border: 1px solid var(--line); border-radius: 10px;
+    padding: 22px; display: flex; flex-direction: column; gap: 16px;
+  }
+  .asc-panel h3 { font-family: var(--font-display); font-size: 19px; color: var(--ink); }
+  .asc-panel p { color: var(--ink-soft); font-size: 14px; max-width: 60ch; }
+  .asc-bullets { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .asc-bullets li {
+    padding: 10px 12px; background: var(--inset); border-radius: 7px;
+    border-left: 3px solid var(--frost); font-size: 13.5px; color: var(--ink-soft);
+  }
+  .asc-bullets li strong { color: var(--ink); }
+  .asc-bullets li.bad { border-left-color: var(--ember); }
+  .asc-bullets li.good { border-left-color: var(--jade); }
+  .asc-bullets li.gold { border-left-color: var(--amber); }
+
+  /* Dominion & Resistance Lab */
+  .lab-grid {
+    display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 24px;
+  }
+  .lab-box {
+    background: var(--chamber); border: 1px solid var(--line); border-radius: 10px; padding: 22px;
+  }
+  .lab-box h3 { font-size: 16px; font-weight: 700; margin-bottom: 14px; color: var(--ink); }
+  .control-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 11px 0; border-bottom: 1px solid var(--line);
+  }
+  .control-row:last-child { border-bottom: none; }
+  .control-row label { font-size: 13.5px; color: var(--ink); font-weight: 500; cursor: pointer; }
+  .control-row small { display: block; font-size: 12px; color: var(--ink-dim); font-weight: 400; }
+  .switch-wrap { display: flex; align-items: center; gap: 8px; }
+  input[type="range"] { width: 140px; accent-color: var(--amber); cursor: pointer; }
+  input[type="checkbox"].toggle { width: 18px; height: 18px; accent-color: var(--frost); cursor: pointer; }
+
+  .stat-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px;
+  }
+  .stat-cell {
+    background: var(--inset); border: 1px solid var(--line); border-radius: 8px; padding: 13px;
+  }
+  .stat-cell .k { font-size: 12px; color: var(--ink-dim); }
+  .stat-cell .v { font-size: 22px; font-weight: 700; color: var(--amber); margin-top: 3px; }
+  .stat-cell .s { font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
+
+  .res-list { display: flex; flex-direction: column; gap: 12px; }
+  .res-item { display: flex; flex-direction: column; gap: 5px; }
+  .res-top { display: flex; justify-content: space-between; font-size: 13.5px; }
+  .res-bar-outer {
+    position: relative; height: 10px; background: var(--inset); border-radius: 5px; overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .res-cap-mark {
+    position: absolute; top: 0; bottom: 0; left: 75%; width: 2px; background: rgba(255,255,255,0.65); z-index: 2;
+  }
+  .res-bar-inner { height: 100%; border-radius: 4px; transition: width 0.2s ease, background 0.2s ease; }
+
+  /* Passive Tree Diff Map */
+  .tree-shell {
+    background: var(--chamber); border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+    display: grid; grid-template-columns: 310px 1fr; min-height: 580px;
+  }
+  .tree-side {
+    padding: 18px; border-right: 1px solid var(--line); background: var(--inset);
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .tree-side h3 { font-size: 15px; font-weight: 700; color: var(--ink); }
+  .focus-btn {
+    width: 100%; text-align: left; padding: 10px 12px; border-radius: 8px;
+    border: 1px solid var(--line); background: var(--chamber); color: var(--ink);
+    cursor: pointer; transition: border-color 0.15s, background 0.15s;
+  }
+  .focus-btn:hover { background: var(--elevated); border-color: var(--frost); }
+  .focus-btn .ft { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; font-weight: 600; }
+  .focus-btn .fd { font-size: 12px; color: var(--ink-soft); margin-top: 3px; line-height: 1.38; }
+
+  .tree-viewport {
+    position: relative; background: radial-gradient(circle at 50% 48%, #131f31 0%, #090e16 100%);
+    min-height: 580px; overflow: hidden;
+  }
+  #main-tree-svg { width: 100%; height: 100%; min-height: 580px; display: block; cursor: grab; }
+  #main-tree-svg:active { cursor: grabbing; }
+  .tree-controls {
+    position: absolute; top: 12px; right: 12px; display: flex; gap: 6px; z-index: 10;
+  }
+  .tree-controls button {
+    padding: 6px 10px; font-size: 12.5px; font-weight: 600; border-radius: 6px;
+    border: 1px solid var(--line-strong); background: rgba(11, 17, 26, 0.88); color: var(--ink); cursor: pointer;
+  }
+  .tree-controls button:hover { border-color: var(--frost); }
+  .tree-legend {
+    position: absolute; bottom: 12px; left: 12px; right: 12px;
+    display: flex; gap: 14px; flex-wrap: wrap;
+    background: rgba(11, 17, 26, 0.88); border: 1px solid var(--line);
+    border-radius: 7px; padding: 8px 12px; font-size: 12px; color: var(--ink-soft);
+  }
+  .tree-legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+  /* Floating Tooltip */
+  #tooltip {
+    position: fixed; pointer-events: none; display: none; max-width: 310px; z-index: 100;
+    background: rgba(11, 17, 26, 0.96); border: 1px solid var(--amber); border-radius: 8px;
+    padding: 10px 13px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65); font-size: 12.5px;
+  }
+  #tooltip .tt-name { font-weight: 700; font-size: 14px; color: var(--amber); }
+  #tooltip .tt-tag { font-size: 11.5px; font-weight: 600; margin: 2px 0 6px; }
+  #tooltip .tt-stat { color: var(--ink); line-height: 1.4; margin: 2px 0; }
+
+  /* Skill Gems Matrix */
+  .callout-banner {
+    background: var(--amber-soft); border: 1px solid rgba(226, 184, 107, 0.36);
+    border-radius: 9px; padding: 15px 18px; margin-bottom: 18px;
+    display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center;
+  }
+  .callout-banner h4 { font-size: 14.5px; color: #f8e5be; margin-bottom: 4px; }
+  .callout-banner p { font-size: 13.5px; color: var(--ink-soft); max-width: 74ch; }
+  .spirit-meter {
+    min-width: 240px; background: var(--inset); border: 1px solid var(--line);
+    border-radius: 8px; padding: 11px 14px;
+  }
+  .spirit-meter .sm-top { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; margin-bottom: 6px; }
+  .spirit-segs { display: flex; height: 9px; border-radius: 4px; overflow: hidden; gap: 2px; background: #090e16; }
+
+  .data-table-wrap {
+    overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--chamber);
+  }
+  table { width: 100%; border-collapse: collapse; text-align: left; }
+  th {
+    font-size: 12.5px; font-weight: 600; color: var(--ink-soft);
+    background: var(--inset); padding: 11px 14px; border-bottom: 1px solid var(--line);
+  }
+  td {
+    padding: 13px 14px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 13.5px;
+  }
+  tr:last-child td { border-bottom: none; }
+  .gem-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 8px; border-radius: 5px; font-size: 12px; font-weight: 500;
+    margin: 2px 4px 2px 0; border: 1px solid var(--line); background: var(--inset); color: var(--ink);
+  }
+  .gem-b { border-color: rgba(124, 212, 248, 0.36); color: #cdeeff; }
+  .gem-g { border-color: rgba(52, 211, 153, 0.36); color: #bff6df; }
+  .gem-r { border-color: rgba(239, 100, 97, 0.38); color: #ffc5c4; }
+  .gem-add { background: rgba(52, 211, 153, 0.16); border-color: rgba(52, 211, 153, 0.55); color: #a7f8d6; font-weight: 600; }
+  .gem-order { background: rgba(226, 184, 107, 0.18); border-color: rgba(226, 184, 107, 0.6); color: #fae6bc; font-weight: 700; }
+
+  /* Gear & Belt Section */
+  .quick-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px;
+  }
+  .quick-panel {
+    background: var(--chamber); border: 1px solid var(--line); border-top: 3px solid var(--frost);
+    border-radius: 9px; padding: 16px 18px;
+  }
+  .quick-panel.alert { border-top-color: var(--ember); }
+  .quick-panel.violet { border-top-color: var(--violet); }
+  .quick-panel h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+  .quick-panel p { font-size: 13.5px; color: var(--ink-soft); line-height: 1.5; }
+  .quick-panel strong { color: var(--ink); }
+
+  .belt-compare {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 24px;
+  }
+  .belt-box {
+    background: var(--chamber); border: 1px solid var(--line); border-radius: 10px; padding: 20px;
+  }
+  .belt-box.rec { border-color: rgba(226, 184, 107, 0.45); background: linear-gradient(180deg, rgba(226, 184, 107, 0.05), var(--chamber)); }
+  .belt-box h3 { font-size: 16px; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .belt-box ul { list-style: none; display: flex; flex-direction: column; gap: 7px; margin-top: 10px; }
+  .belt-box li { font-size: 13.5px; color: var(--ink-soft); padding-left: 14px; position: relative; }
+  .belt-box li::before { content: "•"; position: absolute; left: 0; color: var(--amber); }
+  .belt-box li strong { color: var(--ink); }
+
+  .keep-strip {
+    margin-top: 20px; padding: 16px 20px; background: var(--inset);
+    border: 1px solid var(--line); border-left: 3px solid var(--jade); border-radius: 8px;
+    font-size: 13.5px; color: var(--ink-soft);
+  }
+  .keep-strip strong { color: var(--ink); }
+
+  footer {
+    max-width: 1200px; margin: 56px auto 0; padding: 22px 24px 0;
+    border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-dim);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+
+  /* Responsive */
+  @media (max-width: 980px) {
+    .hero, .asc-grid, .lab-grid, .tree-shell, .belt-compare { grid-template-columns: 1fr; }
+    .check-grid, .quick-strip { grid-template-columns: 1fr; }
+    .callout-banner { grid-template-columns: 1fr; }
+    .tree-side { border-right: none; border-bottom: 1px solid var(--line); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-title">Spark Comet Stormweaver</span>
+      <span class="brand-tag">PoE 2 1.0 Post-Dominion Fix</span>
+    </div>
+    <nav class="nav-links" aria-label="Section navigation">
+      <a href="#checklist">Action Plan</a>
+      <a href="#ascendancy">Ascendancy</a>
+      <a href="#dominion">Dominion Lab</a>
+      <a href="#tree">Passive Tree</a>
+      <a href="#skills">Skills &amp; CoEA</a>
+      <a href="#gear">Gear &amp; Belt</a>
+    </nav>
+    <div class="top-actions">
+      <span class="progress-pill" id="top-progress">0 / 12 fixed</span>
+      <button class="btn btn-frost" id="copy-summary-btn" type="button">Copy Discord Summary</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <h1>Post-Dominion Character Fix Guide</h1>
+      <p class="hero-lead">
+        Your core foundation is already strong — a <strong>+5 Spell Staff</strong>, <strong>Call of the Brotherhood</strong>, <strong>Blueflame Bracers</strong>, <strong>Dominion</strong> anointed, and the right Keystones. Right now, five specific bottlenecks are locking out Shock, leaving Cold Resistance undercapped, wasting 3 Main Tree points, and cutting your Chaos Inoculation Energy Shield pool in half.
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-frost" type="button" onclick="downloadBuild('6pt')">Download Fixed 6-pt .build</button>
+        <button class="btn btn-amber" type="button" onclick="downloadBuild('8pt')">Download Target 8-pt .build</button>
+        <a class="btn" href="https://mobalytics.gg/poe-2/builds/spark-comet-stormweaver-endgame-guide?weaponSet=set1" target="_blank" rel="noopener">Open Mobalytics Guide</a>
+      </div>
+      <div class="hero-meta">
+        <span>Audited from <strong>Spark_Stormweaver_[1.0]_(1).build</strong></span>
+        <span>Reference: animeprincess 1.0 Endgame Guide</span>
+        <span>Checklist saves automatically in browser</span>
+      </div>
+    </div>
+
+    <aside class="vitals" aria-label="Current character vitals">
+      <div class="vitals-header">
+        <span>Current Character Audit</span>
+        <span>91 Main / 22 WS1 / 21 WS2</span>
+      </div>
+      <div class="vital-row">
+        <span class="vital-label">Ascendancy</span>
+        <div>
+          <span class="vital-val">6 / 8 points (Constant Gale)</span>
+          <span class="vital-sub">100% Cold hits = 0 Shock without Shaper of Storms</span>
+        </div>
+        <span class="pill pill-bad">Broken DPS</span>
+      </div>
+      <div class="vital-row">
+        <span class="vital-label">Cold Resist</span>
+        <div>
+          <span class="vital-val">73% WS1 / 68% WS2</span>
+          <span class="vital-sub">Dominion cut Invigorating Archon +28% to +9%</span>
+        </div>
+        <span class="pill pill-bad">Undercap</span>
+      </div>
+      <div class="vital-row">
+        <span class="vital-label">Spirit Budget</span>
+        <div>
+          <span class="vital-val">192 / 190 required</span>
+          <span class="vital-sub">Keep at least +90 Spirit across Chest + Amulet</span>
+        </div>
+        <span class="pill pill-warn">+2 margin</span>
+      </div>
+      <div class="vital-row">
+        <span class="vital-label">CI Armour ES</span>
+        <div>
+          <span class="vital-val">~540–650 local ES</span>
+          <span class="vital-sub">Guide target ~1,250–1,400 (dead Life rolls on CI)</span>
+        </div>
+        <span class="pill pill-warn">&lt;50% ES</span>
+      </div>
+    </aside>
+  </div>
+
+  <!-- SECTION 1: PRIORITY ACTION PLAN -->
+  <section id="checklist">
+    <div class="sec-head">
+      <div>
+        <h2>Priority Fix Checklist</h2>
+        <p>Work left to right. Every box you check saves locally so you can tick off fixes while in game.</p>
+      </div>
+      <button class="btn" type="button" onclick="resetChecklist()">Reset Checklist</button>
+    </div>
+
+    <div class="check-progress-wrap">
+      <div class="bar-track"><div class="bar-fill" id="check-bar"></div></div>
+      <span style="font-size:13.5px;font-weight:600;color:var(--ink-soft)" id="check-label">0 of 12 completed</span>
+    </div>
+
+    <div class="check-grid">
+      <div class="check-col">
+        <div class="check-col-head">
+          <h3>Phase 1: Free Fixes Now</h3>
+          <span class="pill pill-frost">0 Currency</span>
+        </div>
+        <ul class="check-list">
+          <li class="check-item" data-id="c1">
+            <input type="checkbox" id="cb-c1" />
+            <div>
+              <div class="ci-title"><span class="ci-num">1.</span>Respec 6-pt Ascendancy to Shaper of Storms</div>
+              <div class="ci-note">Drop Constant Gale (2) + Refracted Infusion (2) for Strike Twice (2) + Shaper of Storms (4) while keeping Storm's Recollection (2).</div>
+            </div>
+          </li>
+          <li class="check-item" data-id="c2">
+            <input type="checkbox" id="cb-c2" />
+            <div>
+              <div class="ci-title"><span class="ci-num">2.</span>Move 3× Curse Duration nodes to WS2</div>
+              <div class="ci-note">Moves WS2 from 21/24 to 24/24 and immediately refunds 3 Main Tree points.</div>
+            </div>
+          </li>
+          <li class="check-item" data-id="c3">
+            <input type="checkbox" id="cb-c3" />
+            <div>
+              <div class="ci-title"><span class="ci-num">3.</span>Allocate Glaciation on WS1 (+1 pt)</div>
+              <div class="ci-note">1 point off your allocated Cold Damage node: +6% Extra Cold &amp; 18% Cold Penetration.</div>
+            </div>
+          </li>
+          <li class="check-item" data-id="c4">
+            <input type="checkbox" id="cb-c4" />
+            <div>
+              <div class="ci-title"><span class="ci-num">4.</span>Verify CoEA gem order &amp; Weapon Set locks</div>
+              <div class="ci-note">Cast on Elemental Ailment (20%Q, Both Sets): socket Snap BEFORE Comet + Elemental Focus + Spell Cascade + Uhtred's Augury.</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="check-col">
+        <div class="check-col-head">
+          <h3>Phase 2: 2-Minute Fixes</h3>
+          <span class="pill pill-amber">Cheap &amp; Huge</span>
+        </div>
+        <ul class="check-list">
+          <li class="check-item" data-id="c5">
+            <input type="checkbox" id="cb-c5" />
+            <div>
+              <div class="ci-title"><span class="ci-num">5.</span>Socket Arcane Surge on Orb of Storms</div>
+              <div class="ci-note">Replaces Constant Gale immediately. Also add Reprieve (Mana Tempest), Cursed Ground (Ele Weakness), Fire Mastery (Firestorm).</div>
+            </div>
+          </li>
+          <li class="check-item" data-id="c6">
+            <input type="checkbox" id="cb-c6" />
+            <div>
+              <div class="ci-title"><span class="ci-num">6.</span>Roll Instant Recovery on Mana Flask</div>
+              <div class="ci-note">Seething Ultimate Mana Flask + Charges/sec. Mandatory failsafe to restart Atmospheric Mana if the loop drops.</div>
+            </div>
+          </li>
+          <li class="check-item" data-id="c7">
+            <input type="checkbox" id="cb-c7" />
+            <div>
+              <div class="ci-title"><span class="ci-num">7.</span>Replace BOTH dead Charms</div>
+              <div class="ci-note">Drop Ngamahu's Chosen (Rage = Attacks only) &amp; Life Silver Charm (dead on CI). Equip Nascent Hope + Mana Silver Charm.</div>
+            </div>
+          </li>
+          <li class="check-item" data-id="c8">
+            <input type="checkbox" id="cb-c8" />
+            <div>
+              <div class="ci-title"><span class="ci-num">8.</span>Swap WS2 Staff to Chiming Staff</div>
+              <div class="ci-note">Cheap Chiming Staff with 45–55% Exposure Effect unlocks Sigil of Power for boss burst.</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="check-col">
+        <div class="check-col-head">
+          <h3>Phase 3: Endgame Scaling</h3>
+          <span class="pill pill-ok">CI &amp; Dominion</span>
+        </div>
+        <ul class="check-list">
+          <li class="check-item" data-id="c9">
+            <input type="checkbox" id="cb-c9" />
+            <div>
+              <div class="ci-title"><span class="ci-num">9.</span>Clear Trial 4 (7th &amp; 8th Ascendancy)</div>
+              <div class="ci-note">Add Refracted Infusion (2 pts) right back on top to complete the full 8-point Stormweaver setup.</div>
+            </div>
+          </li>
+          <li class="check-item" data-id="c10">
+            <input type="checkbox" id="cb-c10" />
+            <div>
+              <div class="ci-title"><span class="ci-num">10.</span>Fix Belt: Archon Effect Belt or Divine Mageblood</div>
+              <div class="ci-note">2-Charm Belt with 20–39% Archon Buff Effect + Cold Res, OR Divine Mageblood for Silver / Quicksilver / Bismuth.</div>
+            </div>
+          </li>
+          <li class="check-item" data-id="c11">
+            <input type="checkbox" id="cb-c11" />
+            <div>
+              <div class="ci-title"><span class="ci-num">11.</span>Upgrade Chest &rarr; Helm &rarr; Boots for Real ES</div>
+              <div class="ci-note">Sacramental Robe (550–650+ ES, &ge;51 Spirit, Cold Res) first, then 350–450+ ES Helm, then 30% MS 220–280 ES Boots.</div>
+            </div>
+          </li>
+          <li class="check-item" data-id="c12">
+            <input type="checkbox" id="cb-c12" />
+            <div>
+              <div class="ci-title"><span class="ci-num">12.</span>Replace Amethyst Ring with Pearl Ring</div>
+              <div class="ci-note">Chaos Res is wasted on CI, and 27% Lightning Damage does 0 after 100% Lightning-to-Cold conversion.</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: ASCENDANCY -->
+  <section id="ascendancy">
+    <div class="sec-head">
+      <div>
+        <h2>Stormweaver Ascendancy (6 Points Now vs 8 Points Target)</h2>
+        <p>Shaper of Storms is a 4-point tier-2 node behind Strike Twice. Toggle the views to see exact point paths on the real 1.0 tree.</p>
+      </div>
+      <div class="seg-controls" role="tablist" aria-label="Ascendancy configuration">
+        <button class="seg-btn" data-mode="broken" type="button">Current (6 pts — No Shock)</button>
+        <button class="seg-btn active" data-mode="fixed6" type="button">Fixed Now (6 pts)</button>
+        <button class="seg-btn" data-mode="target8" type="button">Post-Trial 4 (8 pts)</button>
+      </div>
+    </div>
+
+    <div class="asc-grid">
+      <div class="asc-canvas-box">
+        <svg id="asc-svg" aria-label="Interactive Stormweaver Ascendancy tree"></svg>
+        <div class="asc-legend">
+          <span><i class="swatch" style="background:var(--frost)"></i> Allocated</span>
+          <span><i class="swatch" style="background:var(--ember)"></i> Refund / Broken</span>
+          <span><i class="swatch" style="background:var(--jade)"></i> Trial 4 Addition</span>
+          <span><i class="swatch" style="background:#3a4b63"></i> Unallocated</span>
+        </div>
+      </div>
+
+      <div class="asc-panel" id="asc-explanation"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: DOMINION & COLD RES LAB -->
+  <section id="dominion">
+    <div class="sec-head">
+      <div>
+        <h2>Dominion &amp; Cold Resistance Calculator</h2>
+        <p>Dominion removes Elemental Archon's 20s recovery period at the cost of <strong>66% less effect of Archon Buffs</strong>. Test how Archon Effect scaling and Cold Res interact live.</p>
+      </div>
+    </div>
+
+    <div class="lab-grid">
+      <div class="lab-box">
+        <h3>Configure Your Setup</h3>
+
+        <div class="control-row">
+          <label for="opt-archon-up">Elemental Archon Buff Active
+            <small>Toggle off to see resistances if Archon drops between casts</small>
+          </label>
+          <input class="toggle" type="checkbox" id="opt-archon-up" checked />
+        </div>
+
+        <div class="control-row">
+          <label for="opt-ws">Active Weapon Set
+            <small>All Natural (+5% All Res) only applies on Weapon Set 1</small>
+          </label>
+          <div class="seg-controls">
+            <button class="seg-btn active" type="button" data-ws="1" onclick="setLabWS(1)">Set 1 (Spark)</button>
+            <button class="seg-btn" type="button" data-ws="2" onclick="setLabWS(2)">Set 2 (Curse)</button>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <label for="opt-archon1">Allocate archon1 on Tree (+10% Archon Effect)
+            <small>2 points off your allocated Int node (+15% Duration &rarr; +10% Effect)</small>
+          </label>
+          <input class="toggle" type="checkbox" id="opt-archon1" />
+        </div>
+
+        <div class="control-row">
+          <label for="opt-belt-archon">Rare Belt Archon Buff Effect
+            <small>0% = current Mageblood &middot; up to 39% on Endgame Default rare belt</small>
+          </label>
+          <div class="switch-wrap">
+            <input type="range" id="opt-belt-archon" min="0" max="39" step="1" value="0" />
+            <strong id="val-belt-archon" style="width:42px;text-align:right;color:var(--amber)">0%</strong>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <label for="opt-extra-cold">Extra Cold Res Added on Gear
+            <small>Test replacing Chest / Boots / Ring / Belt to cover the Dominion gap</small>
+          </label>
+          <div class="switch-wrap">
+            <input type="range" id="opt-extra-cold" min="0" max="45" step="1" value="0" />
+            <strong id="val-extra-cold" style="width:42px;text-align:right;color:var(--frost)">+0%</strong>
+          </div>
+        </div>
+
+        <div style="margin-top:14px;padding:11px 13px;background:var(--inset);border-radius:7px;font-size:12.5px;color:var(--ink-soft);border:1px solid var(--line)">
+          <strong style="color:var(--ink)">Formula:</strong> <code>(1 + Tree 40% + Extras) &times; (1 &minus; 0.66)</code>.
+          Remember: <code>Bonded: Archon recovery expires 30% faster</code> on staff runes is <strong>Shaman-only</strong> (Wisdom of the Maji) and redundant with Dominion anyway.
+        </div>
+      </div>
+
+      <div class="lab-box">
+        <h3>Live Output</h3>
+        <div class="stat-strip">
+          <div class="stat-cell">
+            <div class="k">Archon Effect</div>
+            <div class="v" id="out-mult">47.6%</div>
+            <div class="s" id="out-inc">Tree +40% inc</div>
+          </div>
+          <div class="stat-cell">
+            <div class="k">Ele Spell More Dmg</div>
+            <div class="v" id="out-dmg" style="color:var(--frost)">+11.9%</div>
+            <div class="s" id="out-ail">+47% Freeze / Shock</div>
+          </div>
+          <div class="stat-cell">
+            <div class="k">Invigorating Archon</div>
+            <div class="v" id="out-invig-res" style="color:var(--jade)">+9% Res</div>
+            <div class="s" id="out-invig-ms">+4% Move Speed</div>
+          </div>
+        </div>
+
+        <div class="res-list" id="res-bars"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: INTERACTIVE PASSIVE TREE DIFF -->
+  <section id="tree">
+    <div class="sec-head">
+      <div>
+        <h2>Interactive Passive Tree Diff (PoE 2 1.0)</h2>
+        <p>Rendered from exact 1.0 tree coordinates. Drag to pan, scroll to zoom, hover any node for exact stats, or click a focus step on the left.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-frost" type="button" onclick="downloadBuild('6pt')">Download Fixed 6-pt .build</button>
+        <button class="btn btn-amber" type="button" onclick="downloadBuild('8pt')">Download Target 8-pt .build</button>
+      </div>
+    </div>
+
+    <div class="tree-shell">
+      <div class="tree-side">
+        <h3>Jump to Exact Changes</h3>
+
+        <button class="focus-btn" type="button" onclick="focusCat('move_ws2')">
+          <div class="ft"><span>1. Move 3&times; Curse Duration</span><span class="pill pill-violet">WS0 &rarr; WS2</span></div>
+          <div class="fd">Reassign the 3 small Curse Duration nodes leading to Lingering Whispers to WS2 (uses 24/24 WS2, frees 3 Main points).</div>
+        </button>
+
+        <button class="focus-btn" type="button" onclick="focusCat('add_ws1')">
+          <div class="ft"><span>2. Grab Glaciation</span><span class="pill pill-frost">+1 WS1</span></div>
+          <div class="fd">1 node from Cold Damage (cold12). Adds +6% Extra Cold &amp; 18% Cold Penetration (22 &rarr; 23/24 WS1).</div>
+        </button>
+
+        <button class="focus-btn" type="button" onclick="focusCat('opt_es')">
+          <div class="ft"><span>3A. Patient Barrier</span><span class="pill pill-ok">3 Freed Pts</span></div>
+          <div class="fd">Recommended first spend for low CI ES: +8 Int &rarr; 15% ES &rarr; Patient Barrier (+50% max ES).</div>
+        </button>
+
+        <button class="focus-btn" type="button" onclick="focusCat('opt_archon')">
+          <div class="ft"><span>3B. Archon Effect (+10%)</span><span class="pill pill-warn">2 Pts</span></div>
+          <div class="fd">Off your allocated Int node: 15% Archon Duration &rarr; 10% Archon Buff Effect (scales Dominion).</div>
+        </button>
+
+        <button class="focus-btn" type="button" onclick="focusCat('opt_alt')">
+          <div class="ft"><span>3C. Abasement / Efficient Casting</span><span class="pill pill-frost">3 Pts each</span></div>
+          <div class="fd">Alternatives for Stun Threshold (+30% ES to Stun) or 20% Mana Cost Efficiency as you level up.</div>
+        </button>
+
+        <button class="btn" style="margin-top:auto;justify-content:center" type="button" onclick="resetMainTree()">Reset Full Tree View</button>
+      </div>
+
+      <div class="tree-viewport">
+        <div class="tree-controls">
+          <button type="button" onclick="zoomMain(0.8)" aria-label="Zoom in">+</button>
+          <button type="button" onclick="zoomMain(1.25)" aria-label="Zoom out">&minus;</button>
+          <button type="button" onclick="resetMainTree()">Reset</button>
+        </div>
+        <svg id="main-tree-svg" aria-label="Interactive PoE 2 passive skill tree diff"></svg>
+        <div class="tree-legend">
+          <span><i class="swatch" style="background:#f59e0b"></i> Move WS0 &rarr; WS2 (3)</span>
+          <span><i class="swatch" style="background:#38bdf8"></i> Add WS1: Glaciation</span>
+          <span><i class="swatch" style="background:#34d399"></i> Rec WS0: Patient Barrier</span>
+          <span><i class="swatch" style="background:#e2b86b"></i> Archon +10% Effect</span>
+          <span><i class="swatch" style="background:#7d95b5"></i> Keep WS0</span>
+          <span><i class="swatch" style="background:#60a5fa"></i> Keep WS1</span>
+          <span><i class="swatch" style="background:#a78bfa"></i> Keep WS2</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: SKILLS, SPIRIT & COEA -->
+  <section id="skills">
+    <div class="sec-head">
+      <div>
+        <h2>Skill Links, Weapon Set Locks &amp; CoEA Order</h2>
+        <p>Filter by weapon set to verify in-game gem links and G-menu weapon set locks (SolvedExile omits weapon-set toggles and sometimes flattens Meta gems).</p>
+      </div>
+      <div class="seg-controls" id="skill-filters">
+        <button class="seg-btn active" type="button" data-filter="all">All Skills</button>
+        <button class="seg-btn" type="button" data-filter="ws1">Weapon Set 1</button>
+        <button class="seg-btn" type="button" data-filter="ws2">Weapon Set 2</button>
+        <button class="seg-btn" type="button" data-filter="spirit">Spirit / Both</button>
+      </div>
+    </div>
+
+    <div class="callout-banner">
+      <div>
+        <h4>Verify Cast on Elemental Ailment In-Game — Socket Snap BEFORE Comet!</h4>
+        <p>
+          Your export showed standalone <strong>Snap</strong> with <em>Elemental Focus + Spell Cascade</em> and no Meta container. Confirm <strong>Cast on Elemental Ailment (20%Q)</strong> is active on <strong>Both Sets</strong> with exact order <strong>Snap &rarr; Comet</strong> + <strong>Elemental Focus</strong> + <strong>Spell Cascade</strong> + <strong>Uhtred's Augury</strong>. Having exactly two other supports triggers Uhtred's massive +levels for both spells, and Snap first creates Fire Infusions (via Elemental Equilibrium) for Comet to consume immediately.
+        </p>
+      </div>
+      <div class="spirit-meter">
+        <div class="sm-top">
+          <span style="color:var(--ink)">Spirit Usage</span>
+          <span style="color:var(--amber)">190 / 192 (+2 left)</span>
+        </div>
+        <div class="spirit-segs" title="CoEA 100 + Mana Remnants 30 + Atmospheric Mana 30 + Convalescence 30">
+          <div style="width:52.1%;background:var(--amber)"></div>
+          <div style="width:15.6%;background:var(--frost)"></div>
+          <div style="width:15.6%;background:var(--violet)"></div>
+          <div style="width:15.6%;background:var(--jade)"></div>
+        </div>
+        <div style="font-size:11.5px;color:var(--ink-dim);margin-top:6px">
+          CoEA 100 + Remnants 30 + Atmospheric 30 + Conv 30
+        </div>
+      </div>
+    </div>
+
+    <div class="data-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:185px">Skill</th>
+            <th style="width:110px">Weapon Set</th>
+            <th>Current Exported Supports</th>
+            <th>Fixed / Target Setup</th>
+          </tr>
+        </thead>
+        <tbody id="skill-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 6: 2-MINUTE FIXES, BELT & CI GEAR -->
+  <section id="gear">
+    <div class="sec-head">
+      <div>
+        <h2>2-Minute Cheap Fixes, Belt Decision &amp; CI Gear Roadmap</h2>
+        <p>Your Chaos Inoculation pool is missing more than half its Energy Shield because of dead Life rolls on Chest, Helm, and Boots.</p>
+      </div>
+    </div>
+
+    <div class="quick-strip">
+      <div class="quick-panel alert">
+        <h3>1. Roll Instant Mana Flask</h3>
+        <p>Your <strong>Abundant Ultimate Mana Flask</strong> has no Instant Recovery. Roll or buy a <strong>Seething Ultimate Mana Flask</strong> (<em>Instant Recovery</em> + <em>Charges per Second</em>) so one tap pops you above 35% Mana if the Atmospheric Mana loop ever breaks.</p>
+      </div>
+      <div class="quick-panel alert">
+        <h3>2. Replace Both Dead Charms</h3>
+        <p><strong>Ngamahu's Chosen</strong> grants Rage (<em>Attacks only</em> — zero benefit for Spells). <strong>Botanic Silver Charm</strong> recovers Life (<em>dead on CI</em>). Equip <strong>Nascent Hope</strong> (starts ES Recharge when Frozen) + a <strong>Mana Silver Charm</strong> (+ <strong>Dousing Charm</strong> once on a 2-slot belt).</p>
+      </div>
+      <div class="quick-panel violet">
+        <h3>3. Swap WS2 to Chiming Staff</h3>
+        <p>Your <strong>Sanctified Staff</strong> grants Consecrate, not Sigil of Power. Buy any cheap <strong>Chiming Staff</strong> with <strong>45–55% increased Exposure Effect</strong> to unlock <strong>Sigil of Power</strong> for boss burst (link <em>Prolonged Duration II + Magnified Area II + Shifting Rapid Casting</em>).</p>
+      </div>
+    </div>
+
+    <div class="belt-compare">
+      <div class="belt-box rec">
+        <h3>
+          <span>Option A: Rare Dominion Archon Belt</span>
+          <span class="pill pill-amber">Best for Dominion</span>
+        </h3>
+        <p style="font-size:13.5px;color:var(--ink-soft)">Matches animeprincess's Endgame Default and fixes three problems in one slot:</p>
+        <ul>
+          <li><strong>(20–39)% increased effect of Archon Buffs</strong> — lifts Dominion Archon from 47.6% up to <strong>60.9%</strong> (64.3% with archon1).</li>
+          <li><strong>2 Charm Slots implicit</strong> (+1 Act 2 quest = <strong>3 total Charms</strong>: Nascent Hope + Mana Silver + Dousing).</li>
+          <li><strong>Cold Resistance + Stun Threshold + Mana</strong> — closes your Dominion Cold Res gap immediately.</li>
+        </ul>
+      </div>
+
+      <div class="belt-box">
+        <h3>
+          <span>Option B: Keep &amp; Divine Mageblood</span>
+          <span class="pill pill-frost">Current: 46% (1.46&times;)</span>
+        </h3>
+        <p style="font-size:13.5px;color:var(--ink-soft)">Your current rolls (<em>Gold &times;2, Granite, Diamond, 1 Charm Slot</em>) give Armour and Crit Chance that barely help a non-crit CI caster:</p>
+        <ul>
+          <li><strong>1.0 Divine Orb rule:</strong> Divining randomizes all 4 <em>Mage's Legacy</em> slots + the 25–50% dupe roll, and <strong>never</strong> changes the 1 Charm Slot implicit.</li>
+          <li><strong>Target Caster Legacies:</strong> <strong>Silver</strong> (+30% Skill Speed &rarr; 43–60% Cast Speed), <strong>Quicksilver</strong> (+30% MS), <strong>Bismuth</strong> (+45% All Res — instant Cold Res fix), <strong>Sapphire / Ruby / Topaz</strong>, or <strong>Sulphur</strong> (+60% Dmg).</li>
+          <li>If you don't want to gamble Divines, selling or moving Mageblood to an alt and buying a 2-slot Archon Belt is safer and stronger right now.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="data-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:155px">Priority &amp; Slot</th>
+            <th style="width:270px">What's Equipped Now</th>
+            <th>Why It Hurts &amp; Exact Upgrade Target</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>#1 Body Armour</strong><br><span class="pill pill-bad" style="margin-top:4px">Biggest ES Gap</span></td>
+            <td><strong>Rage Veil</strong> (Flowing Raiment)<br><span style="color:var(--ink-dim)">~251–301 local ES &middot; +53 Spirit &middot; dead Life + 18.4 Life Regen</span></td>
+            <td>Less than half of a real CI chest. Upgrade to a <strong>550–650+ ES Sacramental Robe</strong> (ES Recharge implicit) with <strong>&ge; +51 Spirit</strong> (required to stay &ge;190 total Spirit!) and <strong>Cold Res</strong>. Later apply <em>Bloodvial of Eldra</em> for fractured <strong>Heart of Ice</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>#2 Helmet</strong><br><span class="pill pill-warn" style="margin-top:4px">Dead +168 Life</span></td>
+            <td><strong>Onslaught Ward</strong> (Ancestral Tiara)<br><span style="color:var(--ink-dim)">~177–212 local ES &middot; 0 flat ES &middot; fractured Accuracy / Light Radius</span></td>
+            <td>Missing ~200+ flat local ES (roughly 650+ final ES). Replace with a <strong>350–450+ ES Ancestral / Skycrown Tiara</strong> (Flat ES + % ES + Elemental Resistances, zero Life rolls).</td>
+          </tr>
+          <tr>
+            <td><strong>#3 Boots</strong><br><span class="pill pill-warn" style="margin-top:4px">Dead +132 Life</span></td>
+            <td><strong>Mind March</strong> (Luxurious Slippers)<br><span style="color:var(--ink-dim)">~115–138 local ES &middot; 25% MS &middot; +33 Int &middot; 37% Fire / 17% Cold</span></td>
+            <td>Missing both ES and movement speed. Replace with <strong>30% MS + 220–280 ES Sekhema Sandals / Luxurious Slippers</strong> + Int + Cold/Fire/Lightning Res.</td>
+          </tr>
+          <tr>
+            <td><strong>#4 Ring 2</strong><br><span class="pill pill-warn" style="margin-top:4px">Dead Mods</span></td>
+            <td><strong>Storm Whorl</strong> (Amethyst Ring)<br><span style="color:var(--ink-dim)">+9% Chaos Res &middot; frac 27% Lightning Dmg &middot; 35% Cold &middot; 46% Fire / 34% Light</span></td>
+            <td>Chaos Res does nothing on CI, and in PoE 2 1.0 <strong>converted damage only scales with the final element (Cold)</strong> — so fractured <strong>27% Lightning Damage gives 0 DPS</strong> after Call of the Brotherhood! Replace with a <strong>Pearl Ring</strong> (Cast Speed implicit) with <strong>Cast Speed + Cold/Spell Damage + Cold/Ele Res</strong>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="keep-strip">
+      <strong>Keep These Right Now (No Rush to Replace):</strong>
+      <strong>Glyph Chant (WS1 Staff)</strong> is already strong (+5 total Spell levels, 57% more Spell Damage, 37% Extra Lightning, 16% Extra Fire, 36% Cast Speed) &middot;
+      <strong>Beast Charm (Amulet)</strong> already carries Dominion + +2 All Spell Skills + +39 Spirit &middot;
+      <strong>Blueflame Bracers</strong> are explicitly recommended on mid budgets because Cold-to-Ignite activates Echoing Flames, Stormbreaker, and CoEA Ignite energy.
+      <br><span style="color:var(--ink-dim)">Reminder: all <strong>Bonded:</strong> lines on Runes are Shaman-only (Wisdom of the Maji) and grant zero stats to Stormweaver.</span>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <span>Built for PoE 2 1.0 Conquerors of Wraeclast &middot; Audited from Spark_Stormweaver_[1.0]_(1).build</span>
+  <span>Guide credit: <a href="https://mobalytics.gg/poe-2/builds/spark-comet-stormweaver-endgame-guide?weaponSet=set1" target="_blank" rel="noopener">animeprincess — Spark Comet Stormweaver</a></span>
+</footer>
+
+<div id="tooltip"></div>
+
+<script>
+const TREE_DATA = {"bbox":[-7550.1,-12609.5,15173.4,11618.9],"nodes":[{"id":"116","sid":"energy_shield34_","name":"Insightfulness","x":1359.0,"y":-3942.1,"cat":"keep_ws0","kind":"notable","stats":["18% increased maximum Energy Shield","12% increased Mana Regeneration Rate","6% increased Intelligence"],"important":true},{"id":"517","sid":"energy_shield11","name":"Stun and Ailment Threshold from Energy Shield","x":419.3,"y":-4284.2,"cat":"context","kind":"small","stats":["Add 8% of maximum Energy Shield to your Stun Threshold","Add 8% of maximum Energy Shield to your Ailment Threshold"],"important":false},{"id":"857","sid":"mastery_life139","name":"Energy Shield Mastery","x":-2697.3,"y":-10245.5,"cat":"context","kind":"small","stats":[],"important":false},{"id":"1151","sid":"chill_and_freeze7","name":"Freeze Buildup","x":711.2,"y":-8279.4,"cat":"keep_ws0","kind":"small","stats":["15% increased Freeze Buildup"],"important":false},{"id":"1433","sid":"intelligence49","name":"Attribute","x":-4254.4,"y":-7332.4,"cat":"context","kind":"small","stats":["+5 to any Attribute"],"important":false},{"id":"1755","sid":"spell_criticals2__","name":"Spell Damage","x":-532.6,"y":-2531.7,"cat":"keep_ws0","kind":"small","stats":["8% increased Spell Damage"],"important":false},{"id":"1922","sid":"mastery_caster_6126","name":"Caster Mastery","x":-374.2,"y":-2574.1,"cat":"context","kind":"small","stats":[],"important":false},{"id":"2254","sid":"witch_sorceress_notable2","name":"Pure Energy","x":487.0,"y":-3030.4,"cat":"keep_ws0","kind":"notable","stats":["30% increased maximum Energy Shield","+10 to Intelligence"],"important":true},{"id":"2335","sid":"projectile_spells9","name":"Turn the Clock Forward","x":5741.9,"y":-10081.4,"cat":"keep_ws1","kind":"notable","stats":["20% increased Spell Damage","15% increased Projectile Speed for Spell Skills"],"important":true},{"id":"2508","sid":"life_recoup5","name":"Life Recoup","x":-2947.3,"y":-10245.5,"cat":"context","kind":"small","stats":["4% of Damage taken Recouped as Life"],"important":false},{"id":"2732","sid":"mana_regeneration45","name":"Mana Cost Efficiency","x":1705.2,"y":-5106.1,"cat":"opt_alt","kind":"small","stats":["8% increased Mana Cost Efficiency"],"important":false},{"id":"3025","sid":"intelligence43","name":"Attribute","x":497.1,"y":-7995.1,"cat":"keep_ws0","kind":"small","stats":["+5 to Intelligence (Chosen Attribute)"],"important":false},{"id":"3128","sid":"cold1","name":"Cast Speed with Cold Skills","x":5805.7,"y":-7459.2,"cat":"context","kind":"small","stats":["4% increased Cast Speed with Cold Skills"],"important":false},{"id":"3215","sid":"energy_shield35","name":"Melding","x":1600.5,"y":-4006.9,"cat":"keep_ws0","kind":"notable","stats":["40% increased maximum Energy Shield","10% reduced maximum Mana"],"important":true},{"id":"3242","sid":"mana_regeneration14","name":"Mana Regeneration","x":-142.0,"y":-2949.5,"cat":"context","kind":"small","stats":["10% increased Mana Regeneration Rate"],"important":false},{"id":"3251","sid":"attributes1","name":"Attribute","x":4693.8,"y":-9892.2,"cat":"keep_ws0","kind":"small","stats":["+5 to Strength (Chosen Attribute)"],"important":false},{"id":"3472","sid":"spell_criticals13","name":"Spell Damage if Critically Hit recently","x":213.5,"y":-7333.7,"cat":"context","kind":"small","stats":["15% increased Spell Damage if you've dealt a Critical Hit Recently"],"important":false},{"id":"3628","sid":"energy_shield_recovery26","name":"Energy Shield Delay","x":4354.3,"y":-9903.6,"cat":"context","kind":"small","stats":["6% faster start of Energy Shield Recharge"],"important":false},{"id":"3823","sid":"cold34","name":"Elemental Force","x":-478.2,"y":-3834.2,"cat":"keep_ws0","kind":"notable","stats":["+3% to all Elemental Resistances","20% increased Elemental Damage"],"important":false},{"id":"4113","sid":"chill_and_freeze5","name":"Freeze Buildup","x":711.2,"y":-8559.6,"cat":"keep_ws0","kind":"small","stats":["15% increased Freeze Buildup"],"important":false},{"id":"4140","sid":"attributes3","name":"Attribute","x":-8008.2,"y":-7035.1,"cat":"context","kind":"small","stats":["+5 to any Attribute"],"important":false},{"id":"4345","sid":"archon19","name":"Minion Damage and Command Speed","x":-1175.4,"y":-10609.7,"cat":"context","kind":"small","stats":["Minions deal 6% increased Damage","Minions have 8% increased Cooldown Recovery Rate for Command Skills"],"important":false},{"id":"4456","sid":"intelligence88","name":"Attribute","x":-949.0,"y":-5546.4,"cat":"context","kind":"small","stats":["+5 to any Attribute"],"important":false},{"id":"4621","sid":"oracle_beast_corruption1","name":"Stun and Elemental Threshold","x":-7598.4,"y":-9274.8,"cat":"context","kind":"small","stats":["11% increased Stun Threshold","11% increased Elemental Ailment Threshold"],"important":false},{"id":"4627","sid":"cold36","name":"Climate Change","x":494.7,"y":-8654.4,"cat":"keep_ws0","kind":"notable","stats":["Gain 25% of Cold Damage as Extra Fire Damage against Frozen targets","20% increased Freeze Buildup"],"important":true},{"id":"4739","sid":"spells18","name":"Spell Damage","x":-138.1,"y":-1694.0,"cat":"keep_ws0","kind":"small","stats":["10% increased Spell Damage"],"important":false},{"id":"4748","sid":"energy_shield_recovery24","name":"Energy Shield Delay","x":814.3,"y":-3752.2,"cat":"context","kind":"small","stats":["6% faster start of Energy Shield Recharge"],"important":false},{"id":"4850","sid":"lightning44","name":"Shock Effect and Mana Regeneration","x":2602.9,"y":-4119.3,"cat":"keep_ws1","kind":"small","stats":["6% increased Mana Regeneration Rate","10% increased Magnitude of Shock you inflict"],"important":false},{"id":"4959","sid":"cold33","name":"Heavy Frost","x":6055.9,"y":-7892.2,"cat":"keep_ws0","kind":"notable","stats":["20% increased Freeze Buildup","Hits ignore non-negative Elemental Resistances of Frozen Enemies"],"important":true},{"id":"5088","sid":"elemental10","name":"Elemental","x":-6246.7,"y":-7670.1,"cat":"keep_ws0","kind":"small","stats":["3% increased Attack and Cast Speed with Elemental Skills"],"important":false},{"id":"5257","sid":"cold37","name":"Echoing Frost","x":3625.6,"y":-5035.3,"cat":"keep_ws1","kind":"notable","stats":["30% increased Elemental Damage if you've Chilled an Enemy Recently"],"important":true},{"id":"5314","sid":"intelligence57","name":"Attribute","x":-0.0,"y":-9183.2,"cat":"keep_ws0","kind":"small","stats":["+5 to Intelligence (Chosen Attribute)"],"important":false},{"id":"5695","sid":"archon2_","name":"Archon Duration","x":-3696.7,"y":-9969.8,"cat":"opt_archon","kind":"small","stats":["15% increased Archon Buff duration"],"important":false},{"id":"5703","sid":"lightning40","name":"Echoing Thunder","x":4058.6,"y":-5035.3,"cat":"keep_ws1","kind":"notable","stats":["30% increased Elemental Damage if you've Shocked an Enemy Recently"],"important":true},{"id":"5726","sid":"mastery_elemental94","name":"Elemental Mastery","x":-478.2,"y":-3752.2,"cat":"context","kind":"small","stats":[],"important":false},{"id":"5936","sid":"elemental53","name":"Elemental Damage","x":-612.8,"y":-8149.8,"cat":"keep_ws0","kind":"small","stats":["10% increased Elemental Damage"],"important":false},{"id":"6006","sid":"energy_shield9","name":"Energy Shield","x":-3071.1,"y":-10559.1,"cat":"keep_ws0","kind":"small","stats":["15% increased maximum Energy Shield"],"important":false},{"id":"6338","sid":"mastery_energyshield105","name":"Energy Shield Mastery","x":371.9,"y":-2574.1,"cat":"context","kind":"small","stats":[],"important":false},{"id":"6588","sid":"mastery_caster43","name":"Caster Mastery","x":1149.3,"y":-6643.7,"cat":"context","kind":"small","stats":[],"important":false},{"id":"6686","sid":"mana8","name":"Mana Regeneration","x":-331.8,"y":-2732.5,"cat":"context","kind":"small","stats":["10% increased Mana Regeneration Rate"],"important":false},{"id":"6715","sid":"energy_shield13","name":"Energy Shield and Mana Regeneration","x":1182.2,"y":-4118.9,"cat":"keep_ws0","kind":"small","stats":["10% increased maximum Energy Shield","6% increased Mana Regeneration Rate"],"important":false},{"id":"6950","sid":"elemental59","name":"Exposure Effect","x":1587.7,"y":-5688.4,"cat":"keep_ws2","kind":"small","stats":["15% increased Exposure Effect"],"important":false},{"id":"7338","sid":"stun_threshold_from_energy_shield19_","name":"Abasement","x":6780.2,"y":-9399.3,"cat":"opt_alt","kind":"notable","stats":["20% increased Stun Recovery","Add 30% of maximum Energy Shield to your Stun Threshold"],"important":true},{"id":"7405","sid":"lightning28","name":"Shock Effect and Mana Regeneration","x":2800.8,"y":-4275.0,"cat":"keep_ws1","kind":"small","stats":["6% increased Mana Regeneration Rate","10% increased Magnitude of Shock you inflict"],"important":false},{"id":"7777","sid":"elemental37_","name":"Breaking Point","x":-5424.7,"y":-7670.1,"cat":"keep_ws1","kind":"notable","stats":["10% increased Duration of Elemental Ailments on Enemies","30% increased Magnitude of Non-Damaging Ailments you inflict"],"important":true},{"id":"8540","sid":"curses8","name":"Curse Area","x":2579.9,"y":-4911.3,"cat":"keep_ws2","kind":"small","stats":["10% increased Area of Effect of Curses"],"important":false},{"id":"8569","sid":"intelligence79","name":"Attribute","x":2711.7,"y":-4696.8,"cat":"keep_ws0","kind":"small","stats":["+5 to Intelligence (Chosen Attribute)"],"important":false},{"id":"8616","sid":"intelligence6","name":"Attribute","x":0.0,"y":-5955.2,"cat":"keep_ws0","kind":"small","stats":["+5 to Dexterity (Chosen Attribute)"],"important":false},{"id":"8982","sid":"chill_and_freeze26","name":"Freeze Buildup and Skill Effect Duration","x":-6160.0,"y":-9176.0,"cat":"context","kind":"small","stats":["10% increased Freeze Buildup","6% increased Skill Effect Duration"],"important":false},{"id":"9065","sid":"minion_reservation6","name":"Minion Damage","x":-6680.9,"y":-8742.9,"cat":"context","kind":"small","stats":["Minions deal 10% increased Damage"],"important":false},{"id":"9141","sid":"elemental42","name":"Elemental Damage","x":4264.8,"y":-5154.3,"cat":"context","kind":"small","stats":["10% increased Elemental Damage"],"important":false},{"id":"9642","sid":"energy_shield37","name":"Dampening Shield","x":303.5,"y":-3929.0,"cat":"keep_ws0","kind":"notable","stats":["28% increased maximum Energy Shield","Add 12% of maximum Energy Shield to your Stun Threshold","Add 12% of maximum Energy Shield to your Ailment Threshold"],"important":true},{"id":"9884","sid":"fire78_","name":"Fire Damage","x":-5779.0,"y":-8993.8,"cat":"context","kind":"small","stats":["12% increased Fire Damage"],"important":false},{"id":"10079","sid":"energy_shield_recovery9_","name":"Mana Regeneration","x":276.5,"y":-9153.2,"cat":"context","kind":"small","stats":["10% increased Mana Regeneration Rate"],"important":false},{"id":"10131","sid":"intelligence60","name":"Attribute","x":3772.6,"y":-10338.8,"cat":"keep_ws0","kind":"small","stats":["+5 to Intelligence (Chosen Attribute)"],"important":false},{"id":"10192","sid":"sorcerer_start2","name":"Elemental Damage","x":-478.2,"y":-4086.2,"cat":"keep_ws0","kind":"small","stats":["10% increased Elemental Damage"],"important":false},{"id":"10382","sid":"attributes24","name":"Attribute","x":5026.3,"y":-8703.0,"cat":"context","kind":"small","stats":["+5 to any Attribute"],"important":false},{"id":"10841","sid":"mastery_caster_6357","name":"Caster Mastery","x":4359.3,"y":-9193.0,"cat":"context","kind":"small","stats":[],"important":false},{"id":"11284","sid":"infusion10","name":"Infusion Duration","x":-4473.7,"y":-10063.0,"cat":"context","kind":"small","stats":["10% increased Elemental Infusion duration"],"important":false},{"id":"11337","sid":"chill_and_freeze10","name":"Chill Magnitude","x":-288.8,"y":-11285.5,"cat":"context","kind":"small","stats":["15% increased Magnitude of Chill you inflict"],"important":false},{"id":"11672","sid":"intelligence84","name":"Attribute","x":1563.0,"y":-4703.5,"cat":"keep_ws0","kind":"small","stats":["+5 to Intelligence (Chosen Attribute)"],"important":false},{"id":"11736","sid":"lightning17","name":"Lightning Damage","x":1249.7,"y":-11026.7,"cat":"context","kind":"small","stats":["12% increased Lightning Damage"],"important":false},{"id":"11873","sid":"lightning51","name":"Elemental Damage and Mana Regeneration","x":979.4,"y":-10581.5,"cat":"keep_ws0","kind":"small","stats":["8% increased Mana Regeneration Rate","8% increased Elemental Damage"],"important":false},{"id":"12166","sid":"cold6","name":"Cast Speed with Cold Skills","x":5805.7,"y":-7892.2,"cat":"context","kind":"small","stats":["4% increased Cast Speed with Cold Skills"],"important":false},{"id":"12419","sid":"chaos12","name":"Chaos Damage and Duration","x":2459.5,"y":-5520.6,"cat":"keep_ws2","kind":"small","stats":["7% increased Chaos Damage","5% increased Skill Effect Duration"],"important":false},{"id":"13359","sid":"cold14","name":"Elemental Damage and Energy Shield Delay","x":-928.3,"y":-10609.8,"cat":"context","kind":"small","stats":["4% faster start of Energy Shield Recharge","8% increased Elemental Damage"],"important":false},{"id":"13537","sid":"energy_shield24","name":"Energy Shield","x":-2323.5,"y":-10559.1,"cat":"context","kind":"small","stats":["15% increased maximum Energy Shield"],"important":false},{"id":"13769","sid":"mana_regeneration21","name":"Mana Regeneration","x":142.0,"y":-2949.4,"cat":"context","kind":"small","stats":["10% increased Mana Regeneration Rate"],"important":false},{"id":"13909","sid":"remnant1","name":"Remnant Pickup Range","x":375.5,"y":-7031.3,"cat":"context","kind":"small","stats":["Remnants can be collected from 20% further away"],"important":false},{"id":"14110","sid":"totems37","name":"Totem Damage","x":-7016.4,"y":-7744.8,"cat":"context","kind":"small","stats":["15% increased Totem Damage"],"important":false},{"id":"14127","sid":"duration7","name":"Reduced Duration","x":3740.1,"y":-10686.8,"cat":"context","kind":"small","stats":["8% reduced Skill Effect Duration"],"important":false},{"id":"14231","sid":"triggers1","name":"Triggered Spell Damage","x":6259.9,"y":-9140.1,"cat":"context","kind":"small","stats":["Triggered Spells deal 14% increased Spell Damage"],"important":false},{"id":"14446","sid":"intelligence68","name":"Attribute","x":7123.3,"y":-7914.6,"cat":"keep_ws0","kind":"small","stats":["+5 to Intelligence (Chosen Attribute)"],"important":false},{"id":"14543","sid":"attributes57","name":"Attribute","x":0.0,"y":-7995.1,"cat":"keep_ws0","kind":"small","stats":["+5 to Intelligence (Chosen Attribute)"],"important":false},{"id":"14666","sid":"energy_shield10_","name":"Stun and Ailment Threshold from Energy Shield","x":146.3,"y":-3752.2,"cat":"keep_ws0","kind":"small","stats":["Add 8% of maximum Energy Shield to your Stun Threshold","Add 8% of maximum Energy Shield to your Ailment Threshold"],"important":false},{"id":"15358","sid":"minion_defence20","name":"Minion Life and Minion Revive Speed","x":1929.1,"y":-6414.3,"cat":"context","kind":"small","stats":["Minions have 8% increased maximum Life","Minions Revive 8% faster"],"important":false},{"id":"15408","sid":"energy_shield27","name":"Energy Shield","x":329.5,"y":-2732.5,"cat":"context","kind":"small","stats":["15% increased maximum Energy Shield"],"important":false},{"id":"15618","sid":"spell_criticals4","name":"Spell Critical Damage","x":0.0,"y":-4773.9,"cat":"context","kind":"small","stats":["15% increased Critical Spell Damage Bonus"],"important":false},{"id":"15876","sid":"cold23","name":"Energy Shield as Freeze Threshold","x":1778.8,"y":-10529.3,"cat":"context","kind":"small","stats":["Add 15% of maximum Energy Shield to your Freeze Threshold"],"important":false},{"id":"15885","sid":"intelligence47","name":"Attribute","x":-1545.4,"y":-7995.1,"cat":"context","kind":"small","stats":["+5 to any Attribute"],"important":false},{"id":"15984","sid":"mastery_lightning_6564","name":"Lightning Mastery","x":728.8,"y":-10884.2,"cat":"context","kind":"small","stats":[],"important":false},{"id":"15991","sid":"lightning57","name":"Embodiment of Lightning","x":584.8,"y":-10860.1,"cat":"keep_ws0","kind":"notable","stats":["Immune to Shock while affected by an Archon Buff"],"important":true},{"id":"16367","sid":"elemental46","name":"Elemental Damage","x":3842.1,"y":-4910.3,"cat":"keep_ws1","kind":"small","stats":["10% increased Elemental Damage"],"important":false},{"id":"16499","sid":"curses18","name":"Lingering Whispers","x":1075.8,"y":-9419.0,"cat":"keep_ws2","kind":"notable","stats":["40% increased Curse Duration","10% increased Curse Magnitudes"],"important":true},{"id":"16596","sid":"elemental6","name":"Speed with Elemental Skills","x":-6201.9,"y":-7837.1,"cat":"keep_ws0","kind":"small","stats":["3% increased Attack and Cast Speed with Elemental Skills"],"important":false},{"id":"16790","sid":"mana_regeneration50_","name":"Efficient Casting","x":1746.2,"y":-5285.1,"cat":"opt_alt","kind":"notable","stats":["15% increased Mana Regeneration Rate","20% increased Mana Cost Efficiency"],"important":true},{"id":"17380","sid":"mastery_cold58","name":"Cold Mastery","x":0.4,"y":-11370.5,"cat":"context","kind":"small","stats":[],"important":false},{"id":"17505","sid":"cast_speed2","name":"Cast Speed","x":-6721.0,"y":-9710.8,"cat":"context","kind":"small","stats":["3% increased Cast Speed"],"important":false},{"id":"17602","sid":"stun_threshold_from_energy_shield13","name":"Stun and Ailment Threshold from Energy Shield","x":6668.1,"y":-8981.0,"cat":"opt_alt","kind":"small","stats":["Add 8% of maximum Energy Shield to your Stun Threshold","Add 8% of maximum Energy Shield to your Ailment Threshold"],"important":false},{"id":"17711","sid":"area_spells8_","name":"Spell Area of Effect","x":1057.8,"y":-5957.0,"cat":"keep_ws2","kind":"small","stats":["Spell Skills have 6% increased Area of Effect"],"important":false},{"id":"18121","sid":"mastery_caster_6354__","name":"Caster Mastery","x":5452.6,"y":-10248.4,"cat":"context","kind":"small","stats":[],"important":false},{"id":"18845","sid":"spells15","name":"Spell Damage","x":-309.5,"y":-2332.6,"cat":"keep_ws0","kind":"small","stats":["10% increased Spell Damage"],"important":false},{"id":"18913","sid":"chaos2","name":"Chaos Damage and Duration","x":2192.5,"y":-5655.1,"cat":"keep_ws2","kind":"small","stats":["7% increased Chaos Damage","5% increased Skill Effect Duration"],"important":false},{"id":"19003","sid":"cold4_","name":"Cold Damage","x":5930.9,"y":-7675.7,"cat":"context","kind":"small","stats":["12% increased Cold Damage"],"important":false},{"id":"19355","sid":"energy_shield44","name":"Energy Shield","x":3209.7,"y":-10902.6,"cat":"opt_es","kind":"small","stats":["15% increased maximum Energy Shield"],"important":false},{"id":"19722","sid":"cold32","name":"Thin Ice","x":6055.9,"y":-7459.2,"cat":"keep_ws0","kind":"notable","stats":["20% increased Freeze Buildup","50% increased Damage with Hits against Frozen Enemies"],"important":true},{"id":"19955","sid":"cold38","name":"Endless Blizzard","x":244.4,"y":-11875.1,"cat":"keep_ws0","kind":"notable","stats":["+1 to Level of all Cold Skills"],"important":true},{"id":"21540","sid":"life_recoup3","name":"Life Recoup","x":682.8,"y":-5709.0,"cat":"context","kind":"small","stats":["4% of Damage taken Recouped as Life"],"important":false},{"id":"21560","sid":"lightning62","name":"Cold and Lightning Damage","x":-613.6,"y":-7711.6,"cat":"context","kind":"small","stats":["10% increased Cold Damage","10% increased Lightning Damage"],"important":false},{"id":"22141","sid":"life_recoup8","name":"Life Recoup","x":-2447.3,"y":-10245.5,"cat":"context","kind":"small","stats":["4% of Damage taken Recouped as Life"],"important":false},{"id":"22185","sid":"slowed_enemies21","name":"Debuff Expiry Rate","x":-2461.1,"y":-10912.8,"cat":"context","kind":"small","stats":["Debuffs on you expire 10% faster"],"important":false},{"id":"22290","sid":"spell_criticals10","name":"Spell Damage if Critically Hit recently","x":-0.0,"y":-4105.9,"cat":"context","kind":"small","stats":["15% increased Spell Damage if you've dealt a Critical Hit Recently"],"important":false},{"id":"22314","sid":"elemental14","name":"Elemental Damage","x":-478.3,"y":-3316.2,"cat":"keep_ws0","kind":"small","stats":["8% increased Elemental Damage"],"important":false},{"id":"22359","sid":"elemental41_","name":"Elemental Damage","x":3842.1,"y":-4422.3,"cat":"keep_ws1","kind":"small","stats":["10% increased Elemental Damage"],"important":false},{"id":"22419","sid":"intelligence11","name":"Attribute","x":-478.0,"y":-2158.2,"cat":"context","kind":"small","stats":["+5 to any Attribute"],"important":false},{"id":"22439","sid":"elemental21","name":"Elemental Damage","x":-612.8,"y":-8303.8,"cat":"keep_ws0","kind":"small","stats":["10% increased Elemental Damage"],"important":false},{"id":"22713","sid":"cold3","name":"Cold Damage","x":6180.7,"y":-7675.7,"cat":"keep_ws0","kind":"small","stats":["12% increased Cold Damage"],"important":false},{"id":"22821","sid":"cold2","name":"Elemental Damage","x":-478.3,"y":-3566.2,"cat":"keep_ws0","kind":"small","stats":["10% increased Elemental Damage"],"important":false},{"id":"22873","sid":"elemental4","name":"Elemental Penetration","x":-5623.4,"y":-7837.1,"cat":"context","kind":"small","stats":["Damage Penetrates 4% of Enemy Elemental Resistances"],"important":false},{"id":"22959","sid":"mastery_curse75","name":"Curse Mastery","x":2497.9,"y":-5053.4,"cat":"context","kind":"small","stats":[],"important":false},{"id":"23091","sid":"fire13","name":"Fire Damage","x":-1051.9,"y":-11238.7,"cat":"context","kind":"small","stats":["12% increased Fire Damage"],"important":false},{"id":"23382","sid":"intelligence41__","name":"Attribute","x":-6208.9,"y":-8867.2,"cat":"keep_ws0","kind":"small","stats":["+5 to Intelligence (Chosen Attribute)"],"important":false},{"id":"23764","sid":"lightning45","name":"Alternating Current","x":2530.8,"y":-3798.0,"cat":"keep_ws1","kind":"notable","stats":["25% increased Mana Regeneration Rate if you have Shocked an Enemy Recently","20% increased Magnitude of Shock you inflict"],"important":true},{"id":"24035","sid":"elemental60","name":"Elemental Damage","x":1341.7,"y":-5546.4,"cat":"keep_ws2","kind":"small","stats":["10% increased Elemental Damage"],"important":false},{"id":"25101","sid":"elemental35","name":"Exposure Effect","x":-323.5,"y":-8804.8,"cat":"keep_ws0","kind":"small","stats":["15% increased Exposure Effect"],"important":false},{"id":"25570","sid":"oracle_hierarchy1","name":"Damage","x":-5663.5,"y":-9762.7,"cat":"context","kind":"small","stats":["12% increased Damage"],"important":false},{"id":"25594","sid":"corpses3","name":"Offering Life","x":776.0,"y":-7820.9,"cat":"context","kind":"small","stats":["Offerings have 15% increased Maximum Life"],"important":false},{"id":"25729","sid":"cast_speed4","name":"Cast Speed","x":3486.3,"y":-9832.4,"cat":"keep_ws0","kind":"small","stats":["3% increased Cast Speed"],"important":false},{"id":"25890","sid":"power_charges13","name":"Recover Mana on consuming Power Charge","x":-6744.5,"y":-8082.4,"cat":"context","kind":"small","stats":["Recover 1% of maximum Mana when you consume a Power Charge"],"important":false},{"id":"26135","sid":"projectile_spells3","name":"Spell Damage and Projectile Speed","x":5539.1,"y":-9925.8,"cat":"keep_ws1","kind":"small","stats":["8% increased Spell Damage","8% increased Projectile Speed for Spell Skills"],"important":false},{"id":"26739","sid":"elemental13","name":"Elemental Damage","x":-5623.4,"y":-7503.1,"cat":"keep_ws1","kind":"small","stats":["10% increased Elemental Damage"],"important":false},{"id":"26821","sid":"cast_speed5","name":"Cast Speed","x":262.9,"y":-5393.4,"cat":"context","kind":"small","stats":["3% increased Cast Speed"],"important":false},{"id":"27234","sid":"mastery_mana6174","name":"Mana Mastery","x":1713.3,"y":-4986.6,"cat":"context","kind":"small","stats":[],"important":false},{"id":"27434","sid":"lightning54","name":"Archon of the Storm","x":507.0,"y":-11053.8,"cat":"keep_ws0","kind":"notable","stats":["Gain Elemental Archon after spending 100% of your Maximum Mana"],"important":true},{"id":"28092","sid":"archon5__","name":"Archon Delay","x":-3263.7,"y":-9719.8,"cat":"context","kind":"small","stats":["Archon recovery period expires 10% faster"],"important":false},{"id":"28229","sid":"curses7","name":"Curse Area","x":2497.9,"y":-5217.4,"cat":"keep_ws2","kind":"small","stats":["10% increased Area of Effect of Curses"],"important":false},{"id":"28256","sid":"mana_flasks28","name":"Mana Flask Recovery and Fire Damage","x":859.9,"y":-10260.2,"cat":"context","kind":"small","stats":["10% increased Fire Damage","20% increased Mana Recovery from Flasks"],"important":false},{"id":"29009","sid":"intelligence56","name":"Attribute","x":0.0,"y":-9772.2,"cat":"keep_ws0","kind":"small","stats":["+5 to Intelligence (Chosen Attribute)"],"important":false},{"id":"29369","sid":"chill_and_freeze11","name":"Chill Magnitude","x":-243.6,"y":-11029.8,"cat":"context","kind":"small","stats":["15% increased Magnitude of Chill you inflict"],"important":false},{"id":"29391","sid":"infusion19_","name":"Infused Spell Damage","x":-266.0,"y":-9489.3,"cat":"context","kind":"small","stats":["15% increased Spell Damage if you have consumed an Elemental Infusion Recently"],"important":false},{"id":"29502","sid":"cast_speed10","name":"Cast Speed","x":-142.0,"y":-3113.5,"cat":"keep_ws0","kind":"small","stats":["3% increased Cast Speed"],"important":false},{"id":"30077","sid":"mastery_caster_6356","name":"Caster Mastery","x":3663.5,"y":-9694.9,"cat":"context","kind":"small","stats":[],"important":false},{"id":"31169","sid":"physical_witch23","name":"Pin Duration","x":1844.5,"y":-10194.0,"cat":"context","kind":"small","stats":["10% increased Pin Duration"],"important":false},{"id":"31950","sid":"intelligence78","name":"Attribute","x":3077.6,"y":-4194.6,"cat":"context","kind":"small","stats":["+5 to any Attribute"],"important":false},{"id":"32009","sid":"curses16","name":"Curse Duration","x":1200.8,"y":-9885.5,"cat":"move_ws2","kind":"small","stats":["20% increased Curse Duration"],"important":true},{"id":"32309","sid":"archon3","name":"Archon Duration","x":-3769.5,"y":-9677.8,"cat":"context","kind":"small","stats":["15% increased Archon Buff duration"],"important":false},{"id":"32745","sid":"physical14","name":"Physical Damage","x":-4116.3,"y":-9838.0,"cat":"context","kind":"small","stats":["12% increased Physical Damage"],"important":false},{"id":"32763","sid":"jewel_slot1976","name":"Jewel Socket","x":0.4,"y":-12109.5,"cat":"keep_ws0","kind":"jewel","stats":[],"important":false},{"id":"32951","sid":"duration6","name":"Preservation","x":3460.0,"y":-10758.8,"cat":"keep_ws2","kind":"notable","stats":["25% increased Skill Effect Duration"],"important":true},{"id":"33093","sid":"cast_speed32","name":"Effervescent","x":3446.5,"y":-9530.6,"cat":"keep_ws0","kind":"notable","stats":["4% increased Cast Speed for each different Spell you've Cast in the last eight seconds"],"important":true},{"id":"33180","sid":"area_spells11","name":"Spell Area of Effect","x":972.5,"y":-6466.9,"cat":"keep_ws2","kind":"small","stats":["Spell Skills have 6% increased Area of Effect"],"important":false},{"id":"33221","sid":"mastery_cold_6390","name":"Cold Mastery","x":5930.9,"y":-7675.7,"cat":"context","kind":"small","stats":[],"important":false},{"id":"33292","sid":"lightning67_","name":"Lightning Damage","x":4784.2,"y":-9692.4,"cat":"context","kind":"small","stats":["12% increased Lightning Damage"],"important":false},{"id":"33345","sid":"mana_regeneration32","name":"Mana Regeneration","x":3381.3,"y":-10140.7,"cat":"context","kind":"small","stats":["10% increased Mana Regeneration Rate"],"important":false},{"id":"33922","sid":"elemental61_","name":"Stripped Defences","x":1669.7,"y":-5546.3,"cat":"keep_ws2","kind":"notable","stats":["Exposure you inflict lowers Resistances by an additional 5%"],"important":true},{"id":"34058","sid":"intelligence35_","name":"Attribute","x":-1432.9,"y":-4703.7,"cat":"context","kind":"small","stats":["+5 to any Attribute"],"important":false},{"id":"35408","sid":"focus1","name":"Focus Energy Shield","x":-6212.5,"y":-8611.4,"cat":"context","kind":"small","stats":["40% increased Energy Shield from Equipped Focus"],"important":false},{"id":"35503","sid":"lightning48","name":"Shock Effect and Mana Regeneration","x":2787.5,"y":-3996.8,"cat":"keep_ws1","kind":"small","stats":["6% increased Mana Regeneration Rate","10% increased Magnitude of Shock you inflict"],"important":false},{"id":"35760","sid":"elemental45","name":"Elemental Damage","x":4131.4,"y":-4743.3,"cat":"context","kind":"small","stats":["10% increased Elemental Damage"],"important":false},{"id":"36302","sid":"cast_speed36_","name":"Practiced Signs","x":0.0,"y":-3281.4,"cat":"keep_ws0","kind":"notable","stats":["8% increased Cast Speed"],"important":false},{"id":"36379","sid":"mana32","name":"Mana Regeneration","x":2464.2,"y":-10140.7,"cat":"context","kind":"small","stats":["10% increased Mana Regeneration Rate"],"important":false},{"id":"36639","sid":"curses15","name":"Curse Duration","x":950.8,"y":-9885.5,"cat":"move_ws2","kind":"small","stats":["20% increased Curse Duration"],"important":false},{"id":"36746","sid":"mana22","name":"Energy Shield Delay","x":-288.4,"y":-6283.5,"cat":"context","kind":"small","stats":["6% faster start of Energy Shield Recharge"],"important":false},{"id":"36782","sid":"chill_and_freeze6","name":"Freeze Buildup","x":494.7,"y":-8184.6,"cat":"keep_ws0","kind":"small","stats":["15% increased Freeze Buildup"],"important":false},{"id":"36814","sid":"curses17","name":"Curse Duration","x":1325.8,"y":-9669.0,"cat":"move_ws2","kind":"small","stats":["20% increased Curse Duration"],"important":false},{"id":"37279","sid":"lightning52","name":"Elemental Damage and Mana Regeneration","x":507.0,"y":-10581.5,"cat":"keep_ws0","kind":"small","stats":["8% increased Mana Regeneration Rate","8% increased Elemental Damage"],"important":false},{"id":"37594","sid":"minion_offence7","name":"Minion Damage","x":-4397.9,"y":-10369.9,"cat":"context","kind":"small","stats":["Minions deal 12% increased Damage"],"important":false},{"id":"37876","sid":"spells10","name":"Spell Damage","x":3663.0,"y":-10143.6,"cat":"keep_ws0","kind":"small","stats":["10% increased Spell Damage"],"important":false},{"id":"37974","sid":"energy_shield46_","name":"Energy Shield","x":2635.8,"y":-10902.6,"cat":"context","kind":"small","stats":["15% increased maximum Energy Shield"],"important":false},{"id":"38068","sid":"elemental52","name":"Elemental Ailment Chance","x":-1035.4,"y":-8881.8,"cat":"context","kind":"small","stats":["24% increased Flammability Magnitude","12% increased Freeze Buildup","12% increased chance to Shock"],"important":false},{"id":"38105","sid":"energy_shield22","name":"Energy Shield","x":-2903.6,"y":-10687.7,"cat":"keep_ws0","kind":"small","stats":["15% increased maximum Energy Shield"],"important":false},{"id":"38338","sid":"elemental44","name":"Elemental Damage","x":3419.5,"y":-5154.3,"cat":"context","kind":"small","stats":["10% increased Elemental Damage"],"important":false},{"id":"38535","sid":"elemental33","name":"Stormcharged","x":-6156.7,"y":-8092.7,"cat":"keep_ws1","kind":"notable","stats":["Damage Penetrates 8% of Enemy Elemental Resistances","5% increased Attack and Cast Speed with Elemental Skills"],"important":true},{"id":"38732","sid":"intelligence44","name":"Attribute","x":1063.4,"y":-7995.1,"cat":"context","kind":"small","stats":["+5 to any Attribute"],"important":false},{"id":"39037","sid":"intelligence17","name":"Attribute","x":486.6,"y":-4703.5,"cat":"context","kind":"small","stats":["+5 to any Attribute"],"important":false},{"id":"39280","sid":"duration10","name":"Increased Duration","x":3869.0,"y":-11167.9,"cat":"keep_ws2","kind":"small","stats":["10% increased Skill Effect Duration"],"important":false},{"id":"39567","sid":"intelligence101_","name":"Ingenuity","x":2922.8,"y":-10630.8,"cat":"context","kind":"notable","stats":["+25 to Intelligence"],"important":false},{"id":"39752","sid":"elemental50","name":"Elemental Ailment Duration","x":-1035.4,"y":-8393.8,"cat":"context","kind":"small","stats":["10% increased Duration of Ignite, Shock and Chill on Enemies"],"important":false},{"id":"39886","sid":"intelligence14","name":"Attribute","x":-1309.4,"y":-3298.8,"cat":"context","kind":"small","stats":["+5 to any Attribute"],"important":false},{"id":"39987","sid":"chaos1","name":"Chaos Damage and Duration","x":2150.5,"y":-5149.4,"cat":"keep_ws2","kind":"small","stats":["7% increased Chaos Damage","5% increased Skill Effect Duration"],"important":false},{"id":"40313","sid":"archon8","name":"Archon Effect and Duration","x":4399.9,"y":-9340.0,"cat":"keep_ws0","kind":"small","stats":["8% increased Archon Buff duration","5% increased effect of Archon Buffs on you"],"important":false},{"id":"40783","sid":"intelligence86","name":"Attribute","x":1061.1,"y":-5546.4,"cat":"keep_ws0","kind":"small","stats":["+5 to Intelligence (Chosen Attribute)"],"important":false},{"id":"41159","sid":"lightning53","name":"Elemental Damage and Mana Regeneration","x":409.2,"y":-10817.7,"cat":"keep_ws0","kind":"small","stats":["8% increased Mana Regeneration Rate","8% increased Elemental Damage"],"important":false},{"id":"41372","sid":"energy_shield7","name":"Energy Shield and Mana Regeneration","x":1246.9,"y":-4360.4,"cat":"keep_ws0","kind":"small","stats":["10% increased maximum Energy Shield","6% increased Mana Regeneration Rate"],"important":false},{"id":"41394","sid":"archon11","name":"Invigorating Archon","x":4464.6,"y":-9098.5,"cat":"keep_ws0","kind":"notable","stats":["Archon Buffs also grant +20% to all Elemental Resistances","Archon Buffs also grant 10% increased Movement Speed"],"important":true},{"id":"41522","sid":"mastery_duration92","name":"Duration Mastery","x":3782.6,"y":-10845.2,"cat":"context","kind":"small","stats":[],"important":false},{"id":"41669","sid":"cold7","name":"Cold Damage","x":0.4,"y":-11118.5,"cat":"keep_ws0","kind":"small","stats":["12% increased Cold Damage"],"important":false},{"id":"41965","sid":"spell_criticals1","name":"Spell Damage","x":-490.2,"y":-2690.1,"cat":"keep_ws0","kind":"small","stats":["8% increased Spell Damage"],"important":false},{"id":"41972","sid":"cold_penetration26","name":"Glaciation","x":488.4,"y":-11452.5,"cat":"add_ws1","kind":"notable","stats":["Gain 6% of Elemental Damage as Extra Cold Damage","Damage Penetrates 18% Cold Resistance"],"important":true},{"id":"42064","sid":"decay4","name":"Decay","x":2134.8,"y":-4464.3,"cat":"context","kind":"small","stats":["17% increased Decay inflicted"],"important":false},{"id":"42205","sid":"mastery_elemental_6477","name":"Elemental Mastery","x":-5912.7,"y":-7670.1,"cat":"context","kind":"small","stats":[],"important":false},{"id":"42999","sid":"chaos7","name":"Chaos Damage","x":2069.6,"y":-10801.5,"cat":"context","kind":"small","stats":["13% increased Chaos Damage"],"important":false},{"id":"43139","sid":"elemental40","name":"Stormbreaker","x":-612.8,"y":-9125.8,"cat":"keep_ws1","kind":"notable","stats":["20% increased Damage for each type of Elemental Ailment on Enemy"],"important":true},{"id":"43576","sid":"mana_regeneration15","name":"Mana Regeneration","x":290.1,"y":-6283.5,"cat":"context","kind":"small","stats":["10% increased Mana Regeneration Rate"],"important":false},{"id":"43736","sid":"energy_shield_recovery20","name":"Energy Shield Delay","x":487.9,"y":-2690.1,"cat":"context","kind":"small","stats":["6% faster start of Energy Shield Recharge"],"important":false},{"id":"43842","sid":"archon1","name":"Archon Effect","x":-3480.2,"y":-9844.8,"cat":"opt_archon","kind":"small","stats":["10% increased effect of Archon Buffs on you"],"important":true},{"id":"43893","sid":"elemental12","name":"Elemental Damage","x":-5745.7,"y":-7380.8,"cat":"keep_ws1","kind":"small","stats":["10% increased Elemental Damage"],"important":false},{"id":"44074","sid":"mastery_mana6175","name":"Mana Mastery","x":478.5,"y":-3750.8,"cat":"context","kind":"small","stats":[],"important":false},{"id":"44179","sid":"mastery_cold60","name":"Cold Mastery","x":494.7,"y":-8434.6,"cat":"context","kind":"small","stats":[],"important":false},{"id":"44191","sid":"cold57","name":"Cold Damage","x":-4971.4,"y":-9503.1,"cat":"context","kind":"small","stats":["12% increased Cold Damage"],"important":false},{"id":"44299","sid":"energy_shield36","name":"Enhanced Barrier","x":-2697.3,"y":-10733.5,"cat":"keep_ws0","kind":"notable","stats":["25% increased maximum Energy Shield","5% of Maximum Life Converted to Energy Shield"],"important":true},{"id":"44359","sid":"mastery_energy_shield_6487","name":"Energy Shield Mastery","x":1423.7,"y":-4183.6,"cat":"context","kind":"small","stats":[],"important":false},{"id":"44455","sid":"cold13","name":"Cold Damage","x":0.4,"y":-11452.5,"cat":"keep_ws0","kind":"small","stats":["12% increased Cold Damage"],"important":false},{"id":"44495","sid":"attributes83","name":"Attribute","x":-5526.8,"y":-9525.6,"cat":"keep_ws0","kind":"small","stats":["+5 to Strength (Chosen Attribute)"],"important":false},{"id":"44498","sid":"elemental34","name":"Exposure Effect","x":-902.1,"y":-8804.8,"cat":"context","kind":"small","stats":["15% increased Exposure Effect"],"important":false},{"id":"44669","sid":"duration12","name":"Increased Duration","x":4018.8,"y":-10609.1,"cat":"keep_ws2","kind":"small","stats":["10% increased Skill Effect Duration"],"important":false},{"id":"44871","sid":"energy_shield15","name":"Energy Shield","x":136.1,"y":-1695.0,"cat":"context","kind":"small","stats":["+10 to maximum Energy Shield"],"important":false},{"id":"45111","sid":"curses13","name":"Curse Duration","x":6860.9,"y":-7204.1,"cat":"context","kind":"small","stats":["20% increased Curse Duration"],"important":false},{"id":"45202","sid":"passive_keystone_ancestral_bond","name":"Ancestral Bond","x":-7401.1,"y":-8152.3,"cat":"context","kind":"keystone","stats":["Your Totem Limit is doubled","No Charge requirement for placing Totems","Totems reserve 75 Spirit each"],"important":false},{"id":"45230","sid":"curses9","name":"Curse Area","x":2639.9,"y":-5135.4,"cat":"keep_ws2","kind":"small","stats":["10% increased Area of Effect of Curses"],"important":false},{"id":"45319","sid":"projectile_spells1","name":"Spell Damage","x":5163.4,"y":-10081.4,"cat":"keep_ws1","kind":"small","stats":["8% increased Spell Damage"],"important":false},{"id":"45377","sid":"cold65","name":"Cold Damage","x":5961.4,"y":-8852.0,"cat":"context","kind":"small","stats":["12% increased Cold Damage"],"important":false},{"id":"45497","sid":"ground16","name":"Elemental Damage","x":-1446.3,"y":-10165.6,"cat":"context","kind":"small","stats":["10% increased Elemental Damage"],"important":false},{"id":"45522","sid":"lightning6","name":"Infused Spell Damage","x":-144.2,"y":-3752.2,"cat":"context","kind":"small","stats":["15% increased Spell Damage if you have consumed an Elemental Infusion Recently"],"important":false},{"id":"45570","sid":"corpses13","name":"Offering Area","x":202.0,"y":-9772.2,"cat":"context","kind":"small","stats":["Offering Skills have 20% increased Area of Effect"],"important":false},{"id":"45885","sid":"intelligence54","name":"Attribute","x":-1051.9,"y":-10395.8,"cat":"keep_ws0","kind":"small","stats":["+5 to Dexterity (Chosen Attribute)"],"important":false},{"id":"46034","sid":"attributes69","name":"Attribute","x":3255.1,"y":-5628.7,"cat":"context","kind":"small","stats":["+5 to any Attribute"],"important":false},{"id":"46554","sid":"intelligence59","name":"Attribute","x":2107.3,"y":-10394.2,"cat":"keep_ws0","kind":"small","stats":["+5 to Intelligence (Chosen Attribute)"],"important":false},{"id":"46742","sid":"passive_keystone_elemental_equilibrium","name":"Elemental Equilibrium","x":-4102.5,"y":-10310.9,"cat":"keep_ws0","kind":"keystone","stats":["Create Lightning Infusion Remnants instead of Fire","Create Cold Infusion Remnants instead of Lightning","Create Fire Infusion Remnants instead of Cold"],"important":true},{"id":"46819","sid":"attributes21","name":"Attribute","x":-0.9,"y":-7031.8,"cat":"keep_ws0","kind":"small","stats":["+5 to Dexterity (Chosen Attribute)"],"important":false},{"id":"46989","sid":"area_spells9","name":"Spell Area of Effect","x":1149.3,"y":-6393.7,"cat":"keep_ws2","kind":"small","stats":["Spell Skills have 6% increased Area of Effect"],"important":false},{"id":"47168","sid":"intelligence52","name":"Attribute","x":-3225.7,"y":-10395.8,"cat":"keep_ws0","kind":"small","stats":["+5 to Intelligence (Chosen Attribute)"],"important":false},{"id":"47177","sid":"intelligence85","name":"Attribute","x":2110.1,"y":-4703.5,"cat":"keep_ws0","kind":"small","stats":["+5 to Intelligence (Chosen Attribute)"],"important":false},{"id":"47270","sid":"chill_and_freeze4","name":"Inescapable Cold","x":-243.6,"y":-11875.1,"cat":"keep_ws0","kind":"notable","stats":["40% increased Freeze Buildup","20% increased Freeze Duration on Enemies"],"important":true},{"id":"47307","sid":"cast_speed15_","name":"Cast Speed","x":142.0,"y":-3113.4,"cat":"keep_ws0","kind":"small","stats":["3% increased Cast Speed"],"important":false},{"id":"47555","sid":"intelligence13","name":"Attribute","x":-1103.9,"y":-3007.1,"cat":"context","kind":"small","stats":["+5 to any Attribute"],"important":false},{"id":"47759","sid":"passive_keystone_whispers_of_doom","name":"Whispers of Doom","x":1436.9,"y":-10147.2,"cat":"context","kind":"keystone","stats":["You can apply an additional Curse","Double Activation Delay of Curses"],"important":false},{"id":"47976","sid":"attributes12","name":"Attribute","x":7886.5,"y":-7151.4,"cat":"context","kind":"small","stats":["+5 to any Attribute"],"important":false},{"id":"48007","sid":"mastery_mana165","name":"Mana Mastery","x":0.0,"y":-3031.4,"cat":"context","kind":"small","stats":[],"important":false},{"id":"48030","sid":"energy_shield12","name":"Energy Shield","x":1488.4,"y":-4425.1,"cat":"keep_ws0","kind":"small","stats":["15% increased maximum Energy Shield"],"important":false},{"id":"48552","sid":"attributes13","name":"Attribute","x":-4902.6,"y":-8434.5,"cat":"context","kind":"small","stats":["+5 to any Attribute"],"important":false},{"id":"48611","sid":"minion_defence28","name":"Minion Resistances","x":2107.3,"y":-10095.6,"cat":"context","kind":"small","stats":["Minions have +8% to all Elemental Resistances"],"important":false},{"id":"48736","sid":"attributes86","name":"Attribute","x":5516.3,"y":-9522.0,"cat":"keep_ws0","kind":"small","stats":["+5 to Strength (Chosen Attribute)"],"important":false},{"id":"49046","sid":"attributes38","name":"Attribute","x":2214.9,"y":-3836.4,"cat":"context","kind":"small","stats":["+5 to any Attribute"],"important":false},{"id":"49455","sid":"energy_shield23","name":"Energy Shield","x":-2491.1,"y":-10687.7,"cat":"context","kind":"small","stats":["15% increased maximum Energy Shield"],"important":false},{"id":"49512","sid":"intelligence46","name":"Attribute","x":-613.8,"y":-7995.1,"cat":"keep_ws0","kind":"small","stats":["+5 to Intelligence (Chosen Attribute)"],"important":false},{"id":"49537","sid":"elemental7","name":"Speed with Elemental Skills","x":-6201.9,"y":-7503.1,"cat":"keep_ws1","kind":"small","stats":["3% increased Attack and Cast Speed with Elemental Skills"],"important":false},{"id":"49804","sid":"elemental58_","name":"Exposure Effect","x":1423.7,"y":-5688.4,"cat":"keep_ws2","kind":"small","stats":["15% increased Exposure Effect"],"important":false},{"id":"50104","sid":"intelligence51","name":"Attribute","x":-4185.4,"y":-10001.8,"cat":"keep_ws0","kind":"small","stats":["+5 to Intelligence (Chosen Attribute)"],"important":false},{"id":"50121","sid":"cold11","name":"Cold Damage","x":6637.5,"y":-7674.7,"cat":"keep_ws0","kind":"small","stats":["12% increased Cold Damage"],"important":false},{"id":"50150","sid":"lightning46","name":"Elemental Damage and Mana Regeneration","x":743.2,"y":-10483.7,"cat":"keep_ws0","kind":"small","stats":["8% increased Mana Regeneration Rate","8% increased Elemental Damage"],"important":false},{"id":"50485","sid":"curses6","name":"Zone of Control","x":2333.9,"y":-5053.4,"cat":"keep_ws2","kind":"notable","stats":["20% increased Area of Effect of Curses","10% increased Curse Magnitudes","Enemies you Curse are Hindered, with 15% reduced Movement Speed"],"important":true},{"id":"50540","sid":"mastery_curse69","name":"Curse Mastery","x":1073.3,"y":-9540.9,"cat":"context","kind":"small","stats":[],"important":false},{"id":"50720","sid":"minion_offence35","name":"Minion Damage","x":-160.4,"y":-10220.4,"cat":"context","kind":"small","stats":["Minions deal 10% increased Damage"],"important":false},{"id":"50755","sid":"intelligence103","name":"Intelligence","x":3200.4,"y":-10569.2,"cat":"opt_es","kind":"small","stats":["+8 to Intelligence"],"important":false},{"id":"50816","sid":"intelligence102","name":"Intelligence","x":2645.1,"y":-10569.2,"cat":"context","kind":"small","stats":["+8 to Intelligence"],"important":false},{"id":"50864","sid":"jewel_slot2008","name":"Jewel Socket","x":1463.2,"y":-9279.5,"cat":"context","kind":"jewel","stats":[],"important":false},{"id":"51184","sid":"witch_sorceress_notable1","name":"Raw Power","x":-478.3,"y":-3030.4,"cat":"keep_ws0","kind":"notable","stats":["20% increased Spell Damage","+10 to Intelligence"],"important":false},{"id":"51194","sid":"infusion11","name":"Infusion Duration","x":-910.0,"y":-7766.4,"cat":"context","kind":"small","stats":["10% increased Elemental Infusion duration"],"important":false},{"id":"51234","sid":"lightning56","name":"Archon Effect","x":907.2,"y":-10817.7,"cat":"keep_ws0","kind":"small","stats":["15% increased effect of Archon Buffs on you"],"important":false},{"id":"51565","sid":"spells14","name":"Additional Spell Projectiles","x":5786.6,"y":-10248.4,"cat":"context","kind":"small","stats":["6% chance for Spell Skills to fire 2 additional Projectiles"],"important":false},{"id":"51968","sid":"fire3","name":"Elemental Ailment Chance","x":-812.2,"y":-3752.2,"cat":"context","kind":"small","stats":["20% increased Flammability Magnitude","10% increased Freeze Buildup","10% increased chance to Shock"],"important":false},{"id":"52060","sid":"mastery_energy_shield_6493","name":"Energy Shield Mastery","x":6844.9,"y":-9157.8,"cat":"context","kind":"small","stats":[],"important":false},{"id":"52199","sid":"elemental36","name":"Overexposure","x":-612.8,"y":-8637.8,"cat":"keep_ws2","kind":"notable","stats":["40% increased Exposure Effect"],"important":true},{"id":"52615","sid":"area_spells6","name":"Spell Area of Effect","x":3839.8,"y":-9832.4,"cat":"context","kind":"small","stats":["Spell Skills have 6% increased Area of Effect"],"important":false},{"id":"52799","sid":"cold10","name":"Freeze Buildup","x":0.4,"y":-11786.5,"cat":"context","kind":"small","stats":["15% increased Freeze Buildup"],"important":false},{"id":"53444","sid":"minion_reservation3_","name":"Minion Duration","x":-6916.9,"y":-8506.9,"cat":"context","kind":"small","stats":["12% increased Minion Duration"],"important":false},{"id":"53756","sid":"decay7","name":"Decay","x":7475.5,"y":-7917.8,"cat":"context","kind":"small","stats":["17% increased Decay inflicted"],"important":false},{"id":"53975","sid":"spells1","name":"Spell Damage","x":-154.2,"y":-5693.5,"cat":"context","kind":"small","stats":["10% increased Spell Damage"],"important":false},{"id":"54297","sid":"oracle_beast_corruption10","name":"Life Costs and Chaos Damage","x":-7419.8,"y":-9453.4,"cat":"context","kind":"small","stats":["21% increased Chaos Damage","11% increased Life Cost of Skills","3% of Skill Mana Costs Converted to Life Costs"],"important":false},{"id":"54447","sid":"witch595","name":"WITCH","x":0.0,"y":-1490.6,"cat":"keep_ws0","kind":"small","stats":[],"important":false},{"id":"54521","sid":"intelligence53_","name":"Attribute","x":-2171.8,"y":-10395.8,"cat":"keep_ws0","kind":"small","stats":["+5 to Intelligence (Chosen Attribute)"],"important":false},{"id":"54733","sid":"Puppetmaster11","name":"Puppet Master Effect","x":339.8,"y":-8849.7,"cat":"context","kind":"small","stats":["15% increased Effect of Puppet Master"],"important":false},{"id":"55041","sid":"projectile_spells2","name":"Spell Damage and Projectile Speed","x":5216.4,"y":-10484.6,"cat":"context","kind":"small","stats":["8% increased Spell Damage","5% reduced Projectile Speed for Spell Skills"],"important":false},{"id":"55101","sid":"elemental11_","name":"Elemental Damage","x":-5912.7,"y":-7336.1,"cat":"keep_ws1","kind":"small","stats":["10% increased Elemental Damage"],"important":false},{"id":"55250","sid":"cold_penetration10","name":"Cold Penetration","x":244.4,"y":-11029.8,"cat":"context","kind":"small","stats":["Damage Penetrates 6% Cold Resistance"],"important":false},{"id":"55412","sid":"slowed_enemies16","name":"Slow Effect on You","x":-2933.5,"y":-10912.8,"cat":"context","kind":"small","stats":["8% reduced Slowing Potency of Debuffs on You"],"important":false},{"id":"55507","sid":"elemental22","name":"Elemental Damage","x":3552.9,"y":-4743.3,"cat":"keep_ws1","kind":"small","stats":["10% increased Elemental Damage"],"important":false},{"id":"55572","sid":"cold9","name":"Cold and Fire Damage","x":278.2,"y":-8559.6,"cat":"context","kind":"small","stats":["10% increased Fire Damage","10% increased Cold Damage"],"important":false},{"id":"55807","sid":"mana25","name":"Mana Regeneration","x":-215.8,"y":-2616.6,"cat":"context","kind":"small","stats":["10% increased Mana Regeneration Rate"],"important":false},{"id":"55909","sid":"sorcerer_start3","name":"Infused Spell Damage","x":-351.9,"y":-4223.6,"cat":"context","kind":"small","stats":["15% increased Spell Damage if you have consumed an Elemental Infusion Recently"],"important":false},{"id":"55938","sid":"archon10","name":"Archon Effect","x":4722.5,"y":-9253.5,"cat":"keep_ws0","kind":"small","stats":["10% increased effect of Archon Buffs on you"],"important":false},{"id":"56063","sid":"chaos37","name":"Lingering Horror","x":2317.5,"y":-5438.6,"cat":"keep_ws2","kind":"notable","stats":["29% increased Chaos Damage","15% increased Skill Effect Duration"],"important":false},{"id":"56349","sid":"passive_keystone_chaos_inoculation","name":"Chaos Inoculation","x":6120.4,"y":-8463.9,"cat":"keep_ws0","kind":"keystone","stats":["Maximum Life is 1","Immune to Chaos Damage and Bleeding"],"important":true},{"id":"56409","sid":"elemental51","name":"Elemental Ailment Chance","x":-190.2,"y":-8881.8,"cat":"keep_ws1","kind":"small","stats":["24% increased Flammability Magnitude","12% increased Freeze Buildup","12% increased chance to Shock"],"important":false},{"id":"56649","sid":"cold_penetration12__","name":"Cold Penetration","x":289.7,"y":-11285.5,"cat":"context","kind":"small","stats":["Damage Penetrates 6% Cold Resistance"],"important":false},{"id":"56844","sid":"archon12","name":"Archon Duration","x":4274.9,"y":-9556.5,"cat":"context","kind":"small","stats":["15% increased Archon Buff duration"],"important":false},{"id":"56935","sid":"intelligence15","name":"Attribute","x":-478.0,"y":-4703.7,"cat":"keep_ws0","kind":"small","stats":["+5 to Intelligence (Chosen Attribute)"],"important":false},{"id":"57626","sid":"cold8_","name":"Cold and Fire Damage","x":278.2,"y":-8279.4,"cat":"context","kind":"small","stats":["10% increased Fire Damage","10% increased Cold Damage"],"important":false},{"id":"57710","sid":"intelligence16","name":"Attribute","x":0.0,"y":-5539.4,"cat":"keep_ws0","kind":"small","stats":["+5 to Intelligence (Chosen Attribute)"],"important":false},{"id":"58016","sid":"elemental39","name":"All Natural","x":-6156.7,"y":-7247.5,"cat":"keep_ws1","kind":"notable","stats":["+5% to all Elemental Resistances","30% increased Elemental Damage"],"important":true},{"id":"58022","sid":"chaos19","name":"Chaos Damage","x":7691.0,"y":-8333.0,"cat":"context","kind":"small","stats":["13% increased Chaos Damage"],"important":false},{"id":"58090","sid":"life_recoup1","name":"Life Recoup","x":399.3,"y":-5702.3,"cat":"context","kind":"small","stats":["4% of Damage taken Recouped as Life"],"important":false},{"id":"58115","sid":"mana_regeneration48","name":"Mana on Kill","x":1746.2,"y":-4871.1,"cat":"context","kind":"small","stats":["Recover 1% of maximum Mana on Kill"],"important":false},{"id":"58362","sid":"sorcerer_start1","name":"Elemental Ailment Chance","x":-604.5,"y":-4223.6,"cat":"context","kind":"small","stats":["20% increased Flammability Magnitude","10% increased Freeze Buildup","10% increased chance to Shock"],"important":false},{"id":"58363","sid":"archon9","name":"Archon Effect","x":4616.4,"y":-9465.0,"cat":"keep_ws0","kind":"small","stats":["10% increased effect of Archon Buffs on you"],"important":false},{"id":"58789","sid":"stun_threshold_from_energy_shield14","name":"Stun and Ailment Threshold from Energy Shield","x":-2216.7,"y":-10160.7,"cat":"context","kind":"small","stats":["Add 8% of maximum Energy Shield to your Stun Threshold","Add 8% of maximum Energy Shield to your Ailment Threshold"],"important":false},{"id":"59093","sid":"intelligence71","name":"Attribute","x":-7050.1,"y":-8009.8,"cat":"keep_ws0","kind":"small","stats":["+5 to Dexterity (Chosen Attribute)"],"important":false},{"id":"59154","sid":"elemental64","name":"Elemental Damage","x":-3411.6,"y":-10506.1,"cat":"context","kind":"small","stats":["10% increased Elemental Damage"],"important":false},{"id":"59362","sid":"intelligence45","name":"Attribute","x":0.0,"y":-10395.8,"cat":"keep_ws0","kind":"small","stats":["+5 to Intelligence (Chosen Attribute)"],"important":false},{"id":"59451","sid":"passive_keystone_withering_disintegration","name":"Withering Disintegration","x":2310.7,"y":-10683.8,"cat":"context","kind":"keystone","stats":["Withered you inflict also increases Chaos Hit Damage Taken","You deal no Damage over Time"],"important":false},{"id":"59798","sid":"stun_threshold_from_energy_shield20","name":"Ailment Threshold from Energy Shield","x":6885.9,"y":-9086.8,"cat":"context","kind":"small","stats":["Add 12% of maximum Energy Shield to your Ailment Threshold"],"important":false},{"id":"59799","sid":"stun_threshold_from_energy_shield18","name":"Stun Threshold from Energy Shield","x":6773.9,"y":-9198.8,"cat":"opt_alt","kind":"small","stats":["Add 12% of maximum Energy Shield to your Stun Threshold"],"important":false},{"id":"60230","sid":"elemental15","name":"Elemental Damage","x":-478.2,"y":-4409.2,"cat":"keep_ws0","kind":"small","stats":["8% increased Elemental Damage"],"important":false},{"id":"60269","sid":"area_spells24","name":"Roil","x":907.8,"y":-6708.4,"cat":"keep_ws2","kind":"notable","stats":["10% reduced Spell Area Damage","Spell Skills have 25% increased Area of Effect"],"important":false},{"id":"60515","sid":"cold12","name":"Cold Damage","x":289.7,"y":-11619.5,"cat":"keep_ws0","kind":"small","stats":["12% increased Cold Damage"],"important":false},{"id":"60685","sid":"intelligence19","name":"Attribute","x":1090.0,"y":-3001.4,"cat":"context","kind":"small","stats":["+5 to any Attribute"],"important":false},{"id":"60692","sid":"fire34","name":"Echoing Flames","x":3842.1,"y":-4660.3,"cat":"keep_ws1","kind":"notable","stats":["30% increased Elemental Damage if you've Ignited an Enemy Recently"],"important":true},{"id":"60741","sid":"elemental57","name":"Elemental Damage","x":1505.7,"y":-5382.4,"cat":"context","kind":"small","stats":["10% increased Elemental Damage"],"important":false},{"id":"61063","sid":"elemental2","name":"Elemental Penetration","x":-5912.7,"y":-8004.1,"cat":"context","kind":"small","stats":["Damage Penetrates 4% of Enemy Elemental Resistances"],"important":false},{"id":"61403","sid":"intelligence69","name":"Attribute","x":6372.7,"y":-8685.7,"cat":"keep_ws0","kind":"small","stats":["+5 to Intelligence (Chosen Attribute)"],"important":false},{"id":"61905","sid":"physical_witch5_","name":"Physical Damage","x":4695.4,"y":-10360.6,"cat":"context","kind":"small","stats":["12% increased Physical Damage"],"important":false},{"id":"62230","sid":"energy_shield33_","name":"Patient Barrier","x":2922.8,"y":-10953.2,"cat":"opt_es","kind":"notable","stats":["50% increased maximum Energy Shield","20% slower start of Energy Shield Recharge"],"important":true},{"id":"62436","sid":"energy_shield16","name":"Energy Shield","x":1665.2,"y":-4248.3,"cat":"keep_ws0","kind":"small","stats":["15% increased maximum Energy Shield"],"important":false},{"id":"62677","sid":"intelligence58","name":"Attribute","x":1235.0,"y":-10395.5,"cat":"keep_ws0","kind":"small","stats":["+5 to Intelligence (Chosen Attribute)"],"important":false},{"id":"62914","sid":"cold5","name":"Cold Damage","x":-288.8,"y":-11619.5,"cat":"context","kind":"small","stats":["12% increased Cold Damage"],"important":false},{"id":"63009","sid":"remnant6","name":"Remnant Pickup Range","x":1060.4,"y":-5284.2,"cat":"context","kind":"small","stats":["Remnants can be collected from 20% further away"],"important":false},{"id":"64705","sid":"shadow_stealth36","name":"Shade Damage","x":6583.2,"y":-8195.2,"cat":"context","kind":"small","stats":["12% increased damage with Shades"],"important":false},{"id":"65248","sid":"elemental49","name":"Elemental Ailment Duration","x":-190.2,"y":-8393.8,"cat":"context","kind":"small","stats":["10% increased Duration of Ignite, Shock and Chill on Enemies"],"important":false},{"id":"65393","sid":"mana_regeneration46","name":"Mana Cost Efficiency","x":1604.2,"y":-4953.1,"cat":"opt_alt","kind":"small","stats":["8% increased Mana Cost Efficiency"],"important":false}],"edges":[{"a":"116","b":"44359","c":"context"},{"a":"116","b":"6715","c":"keep_ws0"},{"a":"517","b":"39037","c":"context"},{"a":"517","b":"9642","c":"context"},{"a":"857","b":"44299","c":"context"},{"a":"1151","b":"36782","c":"keep_ws0"},{"a":"1151","b":"4113","c":"keep_ws0"},{"a":"1433","b":"43893","c":"context"},{"a":"1755","b":"18845","c":"keep_ws0"},{"a":"1755","b":"41965","c":"keep_ws0"},{"a":"1922","b":"51184","c":"context"},{"a":"2254","b":"6338","c":"context"},{"a":"2254","b":"43736","c":"context"},{"a":"2254","b":"15408","c":"context"},{"a":"2254","b":"60685","c":"context"},{"a":"2254","b":"47307","c":"keep_ws0"},{"a":"2254","b":"4748","c":"context"},{"a":"2254","b":"13769","c":"context"},{"a":"2254","b":"14666","c":"keep_ws0"},{"a":"2335","b":"18121","c":"context"},{"a":"2335","b":"51565","c":"context"},{"a":"2335","b":"26135","c":"keep_ws1"},{"a":"2508","b":"47168","c":"context"},{"a":"2732","b":"16790","c":"opt_alt"},{"a":"2732","b":"65393","c":"opt_alt"},{"a":"3025","b":"38732","c":"context"},{"a":"3025","b":"36782","c":"keep_ws0"},{"a":"3025","b":"25594","c":"context"},{"a":"3025","b":"14543","c":"keep_ws0"},{"a":"3128","b":"19722","c":"context"},{"a":"3128","b":"19003","c":"context"},{"a":"3215","b":"44359","c":"context"},{"a":"3215","b":"62436","c":"keep_ws0"},{"a":"3242","b":"51184","c":"context"},{"a":"3251","b":"61905","c":"context"},{"a":"3251","b":"45319","c":"keep_ws1"},{"a":"3251","b":"40313","c":"keep_ws0"},{"a":"3251","b":"33292","c":"context"},{"a":"3251","b":"48736","c":"keep_ws0"},{"a":"3251","b":"10131","c":"keep_ws0"},{"a":"3251","b":"3628","c":"context"},{"a":"3472","b":"46819","c":"context"},{"a":"3823","b":"22821","c":"keep_ws0"},{"a":"3823","b":"10192","c":"keep_ws0"},{"a":"3823","b":"5726","c":"context"},{"a":"4113","b":"4627","c":"keep_ws0"},{"a":"4140","b":"59093","c":"context"},{"a":"4345","b":"45885","c":"context"},{"a":"4456","b":"34058","c":"context"},{"a":"4456","b":"57710","c":"context"},{"a":"4621","b":"59093","c":"context"},{"a":"4627","b":"55572","c":"context"},{"a":"4627","b":"44179","c":"context"},{"a":"4739","b":"22419","c":"context"},{"a":"4739","b":"54447","c":"keep_ws0"},{"a":"4739","b":"18845","c":"keep_ws0"},{"a":"4850","b":"35503","c":"keep_ws1"},{"a":"4850","b":"7405","c":"keep_ws1"},{"a":"4959","b":"33221","c":"context"},{"a":"4959","b":"22713","c":"keep_ws0"},{"a":"4959","b":"12166","c":"context"},{"a":"5088","b":"49537","c":"keep_ws1"},{"a":"5088","b":"16596","c":"keep_ws0"},{"a":"5088","b":"59093","c":"keep_ws0"},{"a":"5257","b":"16367","c":"keep_ws1"},{"a":"5257","b":"38338","c":"context"},{"a":"5314","b":"14543","c":"keep_ws0"},{"a":"5314","b":"54733","c":"context"},{"a":"5314","b":"29391","c":"context"},{"a":"5314","b":"29009","c":"keep_ws0"},{"a":"5314","b":"10079","c":"context"},{"a":"5695","b":"43842","c":"opt_archon"},{"a":"5695","b":"32309","c":"context"},{"a":"5695","b":"50104","c":"opt_archon"},{"a":"5703","b":"16367","c":"keep_ws1"},{"a":"5703","b":"9141","c":"context"},{"a":"5936","b":"65248","c":"context"},{"a":"5936","b":"22439","c":"keep_ws0"},{"a":"5936","b":"49512","c":"keep_ws0"},{"a":"5936","b":"39752","c":"context"},{"a":"6006","b":"47168","c":"keep_ws0"},{"a":"6006","b":"38105","c":"keep_ws0"},{"a":"6338","b":"15408","c":"context"},{"a":"6588","b":"60269","c":"context"},{"a":"6686","b":"51184","c":"context"},{"a":"6686","b":"55807","c":"context"},{"a":"6715","b":"41372","c":"keep_ws0"},{"a":"6950","b":"33922","c":"keep_ws2"},{"a":"6950","b":"49804","c":"keep_ws2"},{"a":"7338","b":"52060","c":"context"},{"a":"7338","b":"59799","c":"opt_alt"},{"a":"7405","b":"8569","c":"keep_ws1"},{"a":"7777","b":"26739","c":"keep_ws1"},{"a":"7777","b":"22873","c":"context"},{"a":"7777","b":"42205","c":"context"},{"a":"8540","b":"8569","c":"keep_ws2"},{"a":"8540","b":"45230","c":"keep_ws2"},{"a":"8569","b":"47177","c":"keep_ws0"},{"a":"8569","b":"31950","c":"context"},{"a":"8569","b":"46034","c":"context"},{"a":"8569","b":"49046","c":"context"},{"a":"8569","b":"55507","c":"keep_ws1"},{"a":"8616","b":"46819","c":"keep_ws0"},{"a":"8616","b":"36746","c":"context"},{"a":"8616","b":"43576","c":"context"},{"a":"8616","b":"57710","c":"keep_ws0"},{"a":"8982","b":"23382","c":"context"},{"a":"9065","b":"23382","c":"context"},{"a":"9141","b":"35760","c":"context"},{"a":"9642","b":"44074","c":"context"},{"a":"9642","b":"14666","c":"keep_ws0"},{"a":"9884","b":"23382","c":"context"},{"a":"10131","b":"14127","c":"context"},{"a":"10131","b":"50755","c":"opt_es"},{"a":"10131","b":"44669","c":"keep_ws2"},{"a":"10131","b":"33345","c":"context"},{"a":"10131","b":"46554","c":"keep_ws0"},{"a":"10131","b":"37876","c":"keep_ws0"},{"a":"10192","b":"60230","c":"keep_ws0"},{"a":"10382","b":"48736","c":"context"},{"a":"10841","b":"41394","c":"context"},{"a":"11284","b":"50104","c":"context"},{"a":"11337","b":"44455","c":"context"},{"a":"11337","b":"29369","c":"context"},{"a":"11672","b":"39037","c":"context"},{"a":"11672","b":"40783","c":"keep_ws0"},{"a":"11672","b":"48030","c":"keep_ws0"},{"a":"11672","b":"65393","c":"opt_alt"},{"a":"11672","b":"47177","c":"keep_ws0"},{"a":"11672","b":"58115","c":"context"},{"a":"11736","b":"62677","c":"context"},{"a":"11873","b":"50150","c":"keep_ws0"},{"a":"11873","b":"62677","c":"keep_ws0"},{"a":"12166","b":"19003","c":"context"},{"a":"12419","b":"18913","c":"keep_ws2"},{"a":"12419","b":"56063","c":"keep_ws2"},{"a":"13359","b":"45885","c":"context"},{"a":"13537","b":"49455","c":"context"},{"a":"13537","b":"54521","c":"context"},{"a":"13909","b":"46819","c":"context"},{"a":"14110","b":"59093","c":"context"},{"a":"14231","b":"61403","c":"context"},{"a":"14446","b":"58022","c":"context"},{"a":"14446","b":"50121","c":"keep_ws0"},{"a":"14446","b":"47976","c":"context"},{"a":"14446","b":"61403","c":"keep_ws0"},{"a":"14446","b":"45111","c":"context"},{"a":"14446","b":"53756","c":"context"},{"a":"14446","b":"64705","c":"context"},{"a":"14543","b":"46819","c":"keep_ws0"},{"a":"14543","b":"49512","c":"keep_ws0"},{"a":"15358","b":"40783","c":"context"},{"a":"15618","b":"57710","c":"context"},{"a":"15876","b":"46554","c":"context"},{"a":"15885","b":"49512","c":"context"},{"a":"15984","b":"27434","c":"context"},{"a":"15984","b":"15991","c":"context"},{"a":"15991","b":"51234","c":"keep_ws0"},{"a":"16367","b":"60692","c":"keep_ws1"},{"a":"16499","b":"50540","c":"context"},{"a":"16499","b":"50864","c":"context"},{"a":"16499","b":"36814","c":"move_ws2"},{"a":"16596","b":"38535","c":"keep_ws1"},{"a":"16790","b":"27234","c":"context"},{"a":"17380","b":"41972","c":"context"},{"a":"17380","b":"19955","c":"context"},{"a":"17380","b":"47270","c":"context"},{"a":"17505","b":"23382","c":"context"},{"a":"17602","b":"59798","c":"context"},{"a":"17602","b":"61403","c":"opt_alt"},{"a":"17602","b":"59799","c":"opt_alt"},{"a":"17711","b":"46989","c":"keep_ws2"},{"a":"17711","b":"40783","c":"keep_ws2"},{"a":"18845","b":"55807","c":"context"},{"a":"18913","b":"39987","c":"keep_ws2"},{"a":"19003","b":"22713","c":"context"},{"a":"19355","b":"50755","c":"opt_es"},{"a":"19355","b":"62230","c":"opt_es"},{"a":"19722","b":"33221","c":"context"},{"a":"19722","b":"22713","c":"keep_ws0"},{"a":"19955","b":"52799","c":"context"},{"a":"19955","b":"32763","c":"keep_ws0"},{"a":"19955","b":"60515","c":"keep_ws0"},{"a":"21540","b":"58090","c":"context"},{"a":"21540","b":"40783","c":"context"},{"a":"21560","b":"49512","c":"context"},{"a":"22141","b":"54521","c":"context"},{"a":"22185","b":"54521","c":"context"},{"a":"22290","b":"36302","c":"context"},{"a":"22314","b":"22821","c":"keep_ws0"},{"a":"22314","b":"51184","c":"keep_ws0"},{"a":"22314","b":"45522","c":"context"},{"a":"22314","b":"51968","c":"context"},{"a":"22359","b":"35760","c":"context"},{"a":"22359","b":"55507","c":"keep_ws1"},{"a":"22359","b":"60692","c":"keep_ws1"},{"a":"22439","b":"44498","c":"context"},{"a":"22439","b":"25101","c":"keep_ws0"},{"a":"22713","b":"50121","c":"keep_ws0"},{"a":"22959","b":"50485","c":"context"},{"a":"23091","b":"45885","c":"context"},{"a":"23382","b":"59093","c":"keep_ws0"},{"a":"23382","b":"54297","c":"context"},{"a":"23382","b":"35408","c":"context"},{"a":"23382","b":"44495","c":"keep_ws0"},{"a":"23764","b":"35503","c":"keep_ws1"},{"a":"24035","b":"40783","c":"keep_ws2"},{"a":"24035","b":"60741","c":"context"},{"a":"24035","b":"49804","c":"keep_ws2"},{"a":"25101","b":"56409","c":"keep_ws1"},{"a":"25101","b":"52199","c":"keep_ws2"},{"a":"25101","b":"44498","c":"context"},{"a":"25570","b":"44495","c":"context"},{"a":"25594","b":"38732","c":"context"},{"a":"25729","b":"33093","c":"keep_ws0"},{"a":"25729","b":"37876","c":"keep_ws0"},{"a":"25890","b":"59093","c":"context"},{"a":"26135","b":"45319","c":"keep_ws1"},{"a":"26739","b":"43893","c":"keep_ws1"},{"a":"26821","b":"57710","c":"context"},{"a":"27434","b":"51234","c":"keep_ws0"},{"a":"27434","b":"41159","c":"keep_ws0"},{"a":"28092","b":"43842","c":"context"},{"a":"28229","b":"50485","c":"keep_ws2"},{"a":"28229","b":"45230","c":"keep_ws2"},{"a":"28256","b":"62677","c":"context"},{"a":"29009","b":"29391","c":"context"},{"a":"29009","b":"45570","c":"context"},{"a":"29009","b":"59362","c":"keep_ws0"},{"a":"29369","b":"41669","c":"context"},{"a":"29502","b":"51184","c":"keep_ws0"},{"a":"29502","b":"36302","c":"keep_ws0"},{"a":"30077","b":"33093","c":"context"},{"a":"31169","b":"46554","c":"context"},{"a":"32009","b":"36639","c":"move_ws2"},{"a":"32009","b":"36814","c":"move_ws2"},{"a":"32745","b":"50104","c":"context"},{"a":"32763","b":"47270","c":"keep_ws0"},{"a":"32951","b":"39280","c":"keep_ws2"},{"a":"32951","b":"41522","c":"context"},{"a":"33180","b":"46989","c":"keep_ws2"},{"a":"33180","b":"60269","c":"keep_ws2"},{"a":"33922","b":"60741","c":"context"},{"a":"34058","b":"56935","c":"context"},{"a":"36302","b":"48007","c":"context"},{"a":"36302","b":"47307","c":"keep_ws0"},{"a":"36379","b":"46554","c":"context"},{"a":"36639","b":"62677","c":"move_ws2"},{"a":"36782","b":"57626","c":"context"},{"a":"37279","b":"50150","c":"keep_ws0"},{"a":"37279","b":"41159","c":"keep_ws0"},{"a":"37594","b":"50104","c":"context"},{"a":"37876","b":"52615","c":"context"},{"a":"37974","b":"50816","c":"context"},{"a":"37974","b":"62230","c":"context"},{"a":"38068","b":"39752","c":"context"},{"a":"38068","b":"44498","c":"context"},{"a":"38068","b":"43139","c":"context"},{"a":"38105","b":"44299","c":"keep_ws0"},{"a":"38338","b":"55507","c":"context"},{"a":"38535","b":"61063","c":"context"},{"a":"38535","b":"42205","c":"context"},{"a":"39037","b":"57710","c":"context"},{"a":"39280","b":"44669","c":"keep_ws2"},{"a":"39567","b":"50755","c":"context"},{"a":"39567","b":"50816","c":"context"},{"a":"39886","b":"56935","c":"context"},{"a":"39886","b":"47555","c":"context"},{"a":"39987","b":"47177","c":"keep_ws2"},{"a":"40313","b":"56844","c":"context"},{"a":"40313","b":"58363","c":"keep_ws0"},{"a":"40783","b":"63009","c":"context"},{"a":"40783","b":"57710","c":"keep_ws0"},{"a":"41372","b":"48030","c":"keep_ws0"},{"a":"41394","b":"55938","c":"keep_ws0"},{"a":"41669","b":"44455","c":"keep_ws0"},{"a":"41669","b":"55250","c":"context"},{"a":"41669","b":"59362","c":"keep_ws0"},{"a":"41965","b":"51184","c":"keep_ws0"},{"a":"41972","b":"56649","c":"context"},{"a":"41972","b":"60515","c":"add_ws1"},{"a":"42064","b":"47177","c":"context"},{"a":"42205","b":"58016","c":"context"},{"a":"42999","b":"46554","c":"context"},{"a":"43139","b":"56409","c":"keep_ws1"},{"a":"43893","b":"55101","c":"keep_ws1"},{"a":"44191","b":"50104","c":"context"},{"a":"44299","b":"49455","c":"context"},{"a":"44455","b":"56649","c":"context"},{"a":"44455","b":"62914","c":"context"},{"a":"44455","b":"52799","c":"context"},{"a":"44455","b":"60515","c":"keep_ws0"},{"a":"44495","b":"48552","c":"context"},{"a":"44495","b":"50104","c":"keep_ws0"},{"a":"44498","b":"52199","c":"context"},{"a":"44871","b":"54447","c":"context"},{"a":"45202","b":"59093","c":"context"},{"a":"45319","b":"55041","c":"context"},{"a":"45377","b":"61403","c":"context"},{"a":"45497","b":"45885","c":"context"},{"a":"45885","b":"54521","c":"keep_ws0"},{"a":"45885","b":"59362","c":"keep_ws0"},{"a":"46554","b":"62677","c":"keep_ws0"},{"a":"46554","b":"50816","c":"context"},{"a":"46554","b":"48611","c":"context"},{"a":"46554","b":"59451","c":"context"},{"a":"46742","b":"50104","c":"keep_ws0"},{"a":"47168","b":"59154","c":"context"},{"a":"47168","b":"50104","c":"keep_ws0"},{"a":"47168","b":"54521","c":"keep_ws0"},{"a":"47168","b":"55412","c":"context"},{"a":"47270","b":"52799","c":"context"},{"a":"47270","b":"62914","c":"context"},{"a":"47555","b":"51184","c":"context"},{"a":"47759","b":"62677","c":"context"},{"a":"48030","b":"62436","c":"keep_ws0"},{"a":"48736","b":"61403","c":"keep_ws0"},{"a":"49512","b":"51194","c":"context"},{"a":"49537","b":"58016","c":"keep_ws1"},{"a":"50720","b":"59362","c":"context"},{"a":"53444","b":"59093","c":"context"},{"a":"53975","b":"57710","c":"context"},{"a":"54521","b":"58789","c":"context"},{"a":"55101","b":"58016","c":"keep_ws1"},{"a":"55250","b":"56649","c":"context"},{"a":"55572","b":"57626","c":"context"},{"a":"55909","b":"60230","c":"context"},{"a":"55938","b":"58363","c":"keep_ws0"},{"a":"56349","b":"61403","c":"keep_ws0"},{"a":"56409","b":"65248","c":"context"},{"a":"56935","b":"60230","c":"keep_ws0"},{"a":"56935","b":"57710","c":"keep_ws0"},{"a":"57710","b":"58090","c":"context"},{"a":"58362","b":"60230","c":"context"},{"a":"59362","b":"62677","c":"keep_ws0"},{"a":"61403","b":"64705","c":"context"}],"ascNodes":[{"id":"2857","sid":"AscendancySorceress1Notable5","name":"Strike Twice","x":-419.5,"y":-16412.0,"notable":true,"start":false,"stats":["Targets can be affected by two of your Shocks at the same time","25% less Magnitude of Shock you inflict"]},{"id":"7246","sid":"AscendancySorceress1Small2","name":"Mana Regeneration","x":-1076.0,"y":-15685.4,"notable":false,"start":false,"stats":["12% increased Mana Regeneration Rate"]},{"id":"7998","sid":"AscendancySorceress1Small6","name":"Shock Chance","x":-145.7,"y":-16511.7,"notable":false,"start":false,"stats":["20% increased chance to Shock"]},{"id":"8867","sid":"AscendancySorceress1Notable1","name":"Constant Gale","x":-931.8,"y":-16223.4,"notable":true,"start":false,"stats":["You have Arcane Surge"]},{"id":"12488","sid":"AscendancySorceress1Small9","name":"Remnant Range","x":451.5,"y":-16925.8,"notable":false,"start":false,"stats":["Remnants can be collected from 25% further away"]},{"id":"12882","sid":"AscendancySorceress1Notable3","name":"Tempest Caller","x":931.8,"y":-16223.4,"notable":true,"start":false,"stats":["Trigger Elemental Storm on Critical Hit with Spells","Grants Skill: Elemental Storm"]},{"id":"13673","sid":"AscendancySorceress1Small7","name":"Chill Duration","x":93.8,"y":-16757.3,"notable":false,"start":false,"stats":["25% increased Chill Duration on Enemies"]},{"id":"25618","sid":"AscendancySorceress1Small4","name":"Spell Critical Damage","x":1076.0,"y":-15685.4,"notable":false,"start":false,"stats":["20% increased Critical Spell Damage Bonus"]},{"id":"29398","sid":"AscendancySorceress1Small8","name":"Chill Duration","x":145.7,"y":-16511.7,"notable":false,"start":false,"stats":["25% increased Chill Duration on Enemies"]},{"id":"38578","sid":"AscendancySorceress1Notable4","name":"Multiplying Squalls","x":931.8,"y":-15147.4,"notable":true,"start":false,"stats":["+2 to Limit for Elemental Skills"]},{"id":"39204","sid":"AscendancySorceress1Notable2","name":"Force of Will","x":-931.8,"y":-15147.4,"notable":true,"start":false,"stats":["20% of Damage is taken from Mana before Life","20% increased Effect of Arcane Surge on you per ten percent missing Mana"]},{"id":"39640","sid":"AscendancySorceress1Notable6","name":"Shaper of Storms","x":0.0,"y":-16342.4,"notable":true,"start":false,"stats":["All Damage from Hits Contributes to Chill Magnitude","All Damage from Hits Contributes to Shock Chance"]},{"id":"40721","sid":"AscendancySorceress1Start_","name":"Stormweaver","x":0.0,"y":-17005.4,"notable":false,"start":true,"stats":[]},{"id":"42522","sid":"AscendancySorceress1Notable10","name":"Refracted Infusion","x":-891.8,"y":-16658.6,"notable":true,"start":false,"stats":["When collecting an Elemental Infusion, gain another different Elemental Infusion"]},{"id":"44484","sid":"AscendancySorceress1Small10","name":"Remnant Range","x":-451.5,"y":-16925.8,"notable":false,"start":false,"stats":["Remnants can be collected from 25% further away"]},{"id":"49189","sid":"AscendancySorceress1Notable9","name":"Storm's Recollection","x":891.8,"y":-16658.6,"notable":true,"start":false,"stats":["Remnants can be collected from 50% further away","Remnants you create reappear once, 3 seconds after being collected"]},{"id":"49759","sid":"AscendancySorceress1Small5","name":"Shock Chance","x":-93.8,"y":-16757.3,"notable":false,"start":false,"stats":["20% increased chance to Shock"]},{"id":"61985","sid":"AscendancySorceress1Notable7","name":"Heavy Snows","x":419.5,"y":-16412.0,"notable":true,"start":false,"stats":["Targets can be affected by two of your Chills at the same time","Your Chills can Slow targets by up to a maximum of 35%","25% less Magnitude of Chill you inflict"]},{"id":"64789","sid":"AscendancySorceress1Small1","name":"Mana Regeneration","x":-368.0,"y":-16696.5,"notable":false,"start":false,"stats":["12% increased Mana Regeneration Rate"]},{"id":"65413","sid":"AscendancySorceress1Small3","name":"Spell Critical Damage","x":368.0,"y":-16696.5,"notable":false,"start":false,"stats":["20% increased Critical Spell Damage Bonus"]}],"ascEdges":[{"a":"7246","b":"39204"},{"a":"42522","b":"44484"},{"a":"25618","b":"38578"},{"a":"29398","b":"39640"},{"a":"12488","b":"49189"},{"a":"8867","b":"64789"},{"a":"12882","b":"25618"},{"a":"40721","b":"64789"},{"a":"40721","b":"65413"},{"a":"40721","b":"49759"},{"a":"13673","b":"40721"},{"a":"12488","b":"40721"},{"a":"40721","b":"44484"},{"a":"13673","b":"61985"},{"a":"12882","b":"65413"},{"a":"7998","b":"39640"},{"a":"2857","b":"7998"},{"a":"29398","b":"61985"},{"a":"7246","b":"8867"},{"a":"2857","b":"49759"}],"build6pt":{"name":"Spark Stormweaver (Fixed 6pt Now)","ascendancy":"Sorceress1","passives":[{"id":"energy_shield34_","weapon_set":0},{"id":"chill_and_freeze7","weapon_set":0},{"id":"spell_criticals2__","weapon_set":0},{"id":"witch_sorceress_notable2","weapon_set":0},{"id":"projectile_spells9","weapon_set":1},{"id":"intelligence43","weapon_set":0,"additional_text":"Intelligence"},{"id":"energy_shield35","weapon_set":0},{"id":"attributes1","weapon_set":0,"additional_text":"Strength"},{"id":"cold34","weapon_set":0},{"id":"chill_and_freeze5","weapon_set":0},{"id":"cold36","weapon_set":0},{"id":"spells18","weapon_set":0},{"id":"lightning44","weapon_set":1},{"id":"cold33","weapon_set":0},{"id":"elemental10","weapon_set":0},{"id":"cold37","weapon_set":1},{"id":"intelligence57","weapon_set":0,"additional_text":"Intelligence"},{"id":"lightning40","weapon_set":1},{"id":"elemental53","weapon_set":0},{"id":"energy_shield9","weapon_set":0},{"id":"energy_shield13","weapon_set":0},{"id":"elemental59","weapon_set":2},{"id":"lightning28","weapon_set":1},{"id":"elemental37_","weapon_set":1},{"id":"curses8","weapon_set":2},{"id":"intelligence79","weapon_set":0,"additional_text":"Intelligence"},{"id":"intelligence6","weapon_set":0,"additional_text":"Dexterity"},{"id":"energy_shield37","weapon_set":0},{"id":"intelligence60","weapon_set":0,"additional_text":"Intelligence"},{"id":"sorcerer_start2","weapon_set":0},{"id":"intelligence84","weapon_set":0,"additional_text":"Intelligence"},{"id":"lightning51","weapon_set":0},{"id":"chaos12","weapon_set":2},{"id":"AscendancySorceress1Small9","weapon_set":0},{"id":"intelligence68","weapon_set":0,"additional_text":"Intelligence"},{"id":"attributes57","weapon_set":0,"additional_text":"Intelligence"},{"id":"energy_shield10_","weapon_set":0},{"id":"lightning57","weapon_set":0},{"id":"elemental46","weapon_set":1},{"id":"curses18","weapon_set":2},{"id":"elemental6","weapon_set":0},{"id":"area_spells8_","weapon_set":2},{"id":"spells15","weapon_set":0},{"id":"chaos2","weapon_set":2},{"id":"cold32","weapon_set":0},{"id":"cold38","weapon_set":0},{"id":"elemental14","weapon_set":0},{"id":"elemental41_","weapon_set":1},{"id":"elemental21","weapon_set":0},{"id":"cold3","weapon_set":0},{"id":"cold2","weapon_set":0},{"id":"intelligence41__","weapon_set":0,"additional_text":"Intelligence"},{"id":"lightning45","weapon_set":1},{"id":"elemental60","weapon_set":2},{"id":"elemental35","weapon_set":0},{"id":"cast_speed4","weapon_set":0},{"id":"projectile_spells3","weapon_set":1},{"id":"elemental13","weapon_set":1},{"id":"lightning54","weapon_set":0},{"id":"curses7","weapon_set":2},{"id":"intelligence56","weapon_set":0,"additional_text":"Intelligence"},{"id":"cast_speed10","weapon_set":0},{"id":"curses16","weapon_set":2},{"id":"jewel_slot1976","weapon_set":0},{"id":"duration6","weapon_set":2},{"id":"cast_speed32","weapon_set":0},{"id":"area_spells11","weapon_set":2},{"id":"elemental61_","weapon_set":2},{"id":"lightning48","weapon_set":1},{"id":"cast_speed36_","weapon_set":0},{"id":"curses15","weapon_set":2},{"id":"chill_and_freeze6","weapon_set":0},{"id":"curses17","weapon_set":2},{"id":"lightning52","weapon_set":0},{"id":"spells10","weapon_set":0},{"id":"energy_shield22","weapon_set":0},{"id":"elemental33","weapon_set":1},{"id":"duration10","weapon_set":2},{"id":"chaos1","weapon_set":2},{"id":"archon8","weapon_set":0},{"id":"AscendancySorceress1Start_","weapon_set":0},{"id":"intelligence86","weapon_set":0,"additional_text":"Intelligence"},{"id":"lightning53","weapon_set":0},{"id":"energy_shield7","weapon_set":0},{"id":"archon11","weapon_set":0},{"id":"cold7","weapon_set":0},{"id":"spell_criticals1","weapon_set":0},{"id":"elemental40","weapon_set":1},{"id":"elemental12","weapon_set":1},{"id":"energy_shield36","weapon_set":0},{"id":"cold13","weapon_set":0},{"id":"attributes83","weapon_set":0,"additional_text":"Strength"},{"id":"duration12","weapon_set":2},{"id":"curses9","weapon_set":2},{"id":"projectile_spells1","weapon_set":1},{"id":"intelligence54","weapon_set":0,"additional_text":"Dexterity"},{"id":"intelligence59","weapon_set":0,"additional_text":"Intelligence"},{"id":"passive_keystone_elemental_equilibrium","weapon_set":0},{"id":"attributes21","weapon_set":0,"additional_text":"Dexterity"},{"id":"area_spells9","weapon_set":2},{"id":"intelligence52","weapon_set":0,"additional_text":"Intelligence"},{"id":"intelligence85","weapon_set":0,"additional_text":"Intelligence"},{"id":"chill_and_freeze4","weapon_set":0},{"id":"cast_speed15_","weapon_set":0},{"id":"energy_shield12","weapon_set":0},{"id":"attributes86","weapon_set":0,"additional_text":"Strength"},{"id":"AscendancySorceress1Notable9","weapon_set":0},{"id":"intelligence46","weapon_set":0,"additional_text":"Intelligence"},{"id":"elemental7","weapon_set":1},{"id":"elemental58_","weapon_set":2},{"id":"intelligence51","weapon_set":0,"additional_text":"Intelligence"},{"id":"cold11","weapon_set":0},{"id":"lightning46","weapon_set":0},{"id":"curses6","weapon_set":2},{"id":"witch_sorceress_notable1","weapon_set":0},{"id":"lightning56","weapon_set":0},{"id":"elemental36","weapon_set":2},{"id":"witch595","weapon_set":0},{"id":"intelligence53_","weapon_set":0,"additional_text":"Intelligence"},{"id":"elemental11_","weapon_set":1},{"id":"elemental22","weapon_set":1},{"id":"archon10","weapon_set":0},{"id":"chaos37","weapon_set":2},{"id":"passive_keystone_chaos_inoculation","weapon_set":0},{"id":"elemental51","weapon_set":1},{"id":"intelligence15","weapon_set":0,"additional_text":"Intelligence"},{"id":"intelligence16","weapon_set":0,"additional_text":"Intelligence"},{"id":"elemental39","weapon_set":1},{"id":"archon9","weapon_set":0},{"id":"intelligence71","weapon_set":0,"additional_text":"Dexterity"},{"id":"intelligence45","weapon_set":0,"additional_text":"Intelligence"},{"id":"elemental15","weapon_set":0},{"id":"area_spells24","weapon_set":2},{"id":"cold12","weapon_set":0},{"id":"fire34","weapon_set":1},{"id":"intelligence69","weapon_set":0,"additional_text":"Intelligence"},{"id":"energy_shield16","weapon_set":0},{"id":"intelligence58","weapon_set":0,"additional_text":"Intelligence"},{"id":"AscendancySorceress1Small5","weapon_set":0},{"id":"AscendancySorceress1Notable5","weapon_set":0},{"id":"AscendancySorceress1Small6","weapon_set":0},{"id":"AscendancySorceress1Notable6","weapon_set":0},{"id":"cold_penetration26","weapon_set":1},{"id":"intelligence103","weapon_set":0},{"id":"energy_shield44","weapon_set":0},{"id":"energy_shield33_","weapon_set":0}],"skills":[{"id":"Metadata/Items/Gems/SkillGemFrostBomb","additional_text":"Level 18, 20% Quality","support_skills":["Metadata/Items/Gem/SupportGemStripAway","Metadata/Items/Gems/SupportGemIngenuityTwo","Metadata/Items/Gems/SupportGemAdditionalRemnantTwo","Metadata/Items/Gems/SupportGemArcaneTempoThree"]},{"id":"Metadata/Items/Gems/SkillGemOrbOfStorms","additional_text":"Level 18, 20% Quality","support_skills":["Metadata/Items/Gems/SupportGemUnleash","Metadata/Items/Gems/SupportGemOverabundanceTwo","Metadata/Items/Gem/SupportGemConsideredCasting","Metadata/Items/Gem/SupportGemInnervate"]},{"id":"Metadata/Items/Gem/SkillGemConvalescence","additional_text":"Level 17","support_skills":["Metadata/Items/Gems/SupportGemIngenuityTwo","Metadata/Items/Gems/SupportGemPersistence"]},{"id":"Metadata/Items/Gem/SkillGemManaRemnants","additional_text":"Level 17, 20% Quality","support_skills":["Metadata/Items/Gem/SupportGemDissipateTwo","Metadata/Items/Gem/SupportGemInterlude","Metadata/Items/Gems/SupportGemAtmosphericMana","Metadata/Items/Gems/SupportGemAdditionalRemnantTwo"]},{"id":"Metadata/Items/Gem/SkillGemColdSnap","additional_text":"Level 18","support_skills":["Metadata/Items/Gems/SupportGemElementalFocus","Metadata/Items/Gem/SupportGemSpellCascade"]},{"id":"Metadata/Items/Gems/SkillGemSpark","additional_text":"Level 19, 20% Quality","support_skills":["Metadata/Items/Gem/SupportGemConsideredCasting","Metadata/Items/Gems/SupportGemRisingTempest","Metadata/Items/Gems/SupportGemArcaneTempoThree","Metadata/Items/Gems/SupportGemGlaciation","Metadata/Items/Gems/SupportGemVilentasPropulsion"]},{"id":"Metadata/Items/Gems/SkillGemManaTempest","additional_text":"Level 18, 20% Quality","support_skills":["Metadata/Items/Gems/SupportGemArcaneTempoThree","Metadata/Items/Gems/SupportGemIngenuityTwo","Metadata/Items/Gems/SupportGemInspirationTwo","Metadata/Items/Gem/SupportGemMorganasTempest"]},{"id":"Metadata/Items/Gems/SkillGemFirestorm","additional_text":"Level 19","support_skills":["Metadata/Items/Gem/SupportGemConsideredCasting","Metadata/Items/Gems/SupportGemControlledDestruction","Metadata/Items/Gems/SupportGemArcaneTempoThree","Metadata/Items/Gems/SupportGemRisingTempest"]},{"id":"Metadata/Items/Gem/SkillGemElementalWeakness","additional_text":"Level 18, 15% Quality","support_skills":["Metadata/Items/Gems/SupportGemMagnifiedEffectTwo","Metadata/Items/Gem/SupportGemFocusedCurse","Metadata/Items/Gems/SupportGemHeightenedCurse","Metadata/Items/Gems/SupportGemInspirationTwo"]}],"inventory_slots":[{"inventory_id":"Weapon1","slot_x":0,"additional_text":"<rgb(255, 255, 119)>{<b>{Glyph Chant\nDruidic Staff}}\n\n<rgb(184, 218, 241)>{Gain 16% of Damage as Extra Fire Damage}\n<rgb(184, 218, 241)>{+1 to Level of all Spell Skills}\n<rgb(184, 218, 241)>{Bonded: 30% increased Ignite Magnitude}\n<rgb(184, 218, 241)>{Bonded: Archon recovery period expires 30% faster}\n<rgb(136, 136, 255)>{Grants Skill: Level 17 Crushing Earth}\n<rgb(162, 145, 96)>{62% increased Mana Regeneration Rate}\n<rgb(162, 145, 96)>{Physical Spell Hits inflict Bleeding}\n<rgb(136, 136, 255)>{Gain 37% of Damage as Extra Lightning Damage}\n<rgb(136, 136, 255)>{57% more Spell Damage}\n<rgb(136, 136, 255)>{+4 to Level of all Spell Skills}\n<rgb(136, 136, 255)>{36% increased Cast Speed}"},{"inventory_id":"Helm1","slot_x":0,"additional_text":"<rgb(255, 255, 119)>{<b>{Onslaught Ward\nAncestral Tiara}}\n\n<rgb(184, 218, 241)>{20% increased Armour, Evasion and Energy Shield}\n<rgb(184, 218, 241)>{Bonded: +20 to maximum Life}\n<rgb(184, 218, 241)>{Bonded: +20 to maximum Mana}\n<rgb(162, 145, 96)>{+43 to Accuracy Rating}\n<rgb(162, 145, 96)>{15% increased Light Radius}\n<rgb(136, 136, 255)>{42% increased Energy Shield}\n<rgb(136, 136, 255)>{+168 to maximum Life}\n<rgb(136, 136, 255)>{+34 to maximum Mana}\n<rgb(136, 136, 255)>{18% increased Rarity of Items found}\n<rgb(136, 136, 255)>{+39% to Fire Resistance}\n<rgb(184, 218, 241)>{+33% to Lightning Resistance}"},{"inventory_id":"Amulet1","slot_x":0,"additional_text":"<rgb(255, 255, 119)>{<b>{Beast Charm\nStellar Amulet}}\n\n<rgb(184, 218, 241)>{Allocates Dominion}\n<rgb(136, 136, 255)>{+5 to all Attributes}\n<rgb(136, 136, 255)>{+175 to Accuracy Rating}\n<rgb(136, 136, 255)>{+160 to maximum Mana}\n<rgb(136, 136, 255)>{+39 to Spirit}\n<rgb(136, 136, 255)>{+2 to Level of all Spell Skills}\n<rgb(136, 136, 255)>{+22% to Lightning Resistance}\n<rgb(184, 218, 241)>{+32% to Cold Resistance}"},{"inventory_id":"Ring1","slot_x":0,"additional_text":"<rgb(175, 96, 37)>{<b>{Call of the Brotherhood\nTopaz Ring}}\n\n<rgb(136, 136, 255)>{+29% to Lightning Resistance}\n<rgb(136, 136, 255)>{100% of Lightning Damage Converted to Cold Damage}\n<rgb(136, 136, 255)>{+10 to Intelligence}\n<rgb(136, 136, 255)>{35% increased Mana Regeneration Rate}\n<rgb(136, 136, 255)>{22% increased Freeze Buildup}"},{"inventory_id":"Ring2","slot_x":0,"additional_text":"<rgb(255, 255, 119)>{<b>{Storm Whorl\nAmethyst Ring}}\n\n<rgb(136, 136, 255)>{+9% to Chaos Resistance}\n<rgb(162, 145, 96)>{27% increased Lightning Damage}\n<rgb(136, 136, 255)>{35% increased Cold Damage}\n<rgb(136, 136, 255)>{+147 to maximum Mana}\n<rgb(136, 136, 255)>{+34% to Lightning Resistance}\n<rgb(136, 136, 255)>{+13% to Fire and Chaos Resistances}\n<rgb(184, 218, 241)>{+33% to Fire Resistance}"},{"inventory_id":"Gloves1","slot_x":0,"additional_text":"<rgb(175, 96, 37)>{<b>{Blueflame Bracers\nGoldcast Cuffs}}\n\n<rgb(184, 218, 241)>{16% increased Armour, Evasion and Energy Shield}\n<rgb(184, 218, 241)>{Bonded: +20 to maximum Life}\n<rgb(184, 218, 241)>{Bonded: +20 to maximum Mana}\n<rgb(136, 136, 255)>{Grants Skill: Level 18 Frostflame}\n<rgb(136, 136, 255)>{159% increased Armour and Energy Shield}\n<rgb(136, 136, 255)>{100% of Fire Damage Converted to Cold Damage}\n<rgb(136, 136, 255)>{+23% to Fire Resistance}\n<rgb(136, 136, 255)>{+28% to Cold Resistance}\n<rgb(136, 136, 255)>{Cold Damage from Hits also Contributes to Flammability and Ignite Magnitudes}"},{"inventory_id":"Boots1","slot_x":0,"additional_text":"<rgb(255, 255, 119)>{<b>{Mind March\nLuxurious Slippers}}\n\n<rgb(184, 218, 241)>{18% increased Armour, Evasion and Energy Shield}\n<rgb(184, 218, 241)>{Bonded: +20 to maximum Life}\n<rgb(184, 218, 241)>{Bonded: +20 to maximum Mana}\n<rgb(136, 136, 255)>{25% increased Movement Speed}\n<rgb(136, 136, 255)>{39% increased Energy Shield}\n<rgb(136, 136, 255)>{+132 to maximum Life}\n<rgb(136, 136, 255)>{+33 to Intelligence}\n<rgb(136, 136, 255)>{+37% to Fire Resistance}\n<rgb(136, 136, 255)>{+17% to Cold Resistance}\n<rgb(136, 136, 255)>{+134 to Stun Threshold}"},{"inventory_id":"Belt1","slot_x":0,"additional_text":"<rgb(175, 96, 37)>{<b>{Mageblood\nUtility Belt}}\n\n<rgb(136, 136, 255)>{Has 1 Charm Slot}\n<rgb(136, 136, 255)>{20% of Flask Recovery applied Instantly}\n<rgb(136, 136, 255)>{Legacy of Gold}\n<rgb(136, 136, 255)>{Legacy of Gold}\n<rgb(136, 136, 255)>{Legacy of Granite}\n<rgb(136, 136, 255)>{Legacy of Diamond}\n<rgb(136, 136, 255)>{All Mage's Legacies have 46% increased effect per duplicate Mage's Legacy you have}"},{"inventory_id":"Flask1","slot_x":0,"additional_text":"<rgb(136, 136, 255)>{<b>{Abundant Transcendent Life Flask of the Copious}}\n\n<rgb(136, 136, 255)>{60% increased Amount Recovered}\n<rgb(136, 136, 255)>{36% increased maximum Charges}"},{"inventory_id":"Flask1","slot_x":1,"additional_text":"<rgb(136, 136, 255)>{<b>{Abundant Ultimate Mana Flask of the Endless}}\n\n<rgb(136, 136, 255)>{60% increased Amount Recovered}\n<rgb(136, 136, 255)>{42% increased Charges gained}"},{"inventory_id":"Flask1","slot_x":2,"additional_text":"<rgb(175, 96, 37)>{<b>{Ngamahu's Chosen\nRuby Charm}}\n\n<rgb(136, 136, 255)>{Used when you take Fire damage from a Hit}\n<rgb(136, 136, 255)>{33% increased maximum Charges}\n<rgb(136, 136, 255)>{Grants up to your maximum Rage on use}"},{"inventory_id":"Flask1","slot_x":3,"additional_text":"<rgb(136, 136, 255)>{<b>{Botanic Silver Charm of the Sylvan}}\n\n<rgb(136, 136, 255)>{Used when you are affected by a Slow}\n<rgb(136, 136, 255)>{Gains 0.25 Charges per Second}\n<rgb(136, 136, 255)>{Recover 219 Life when Used}"},{"inventory_id":"Weapon2","slot_x":0,"additional_text":"<rgb(255, 255, 119)>{<b>{Gloom Call\nSanctified Staff}}\n\n<rgb(136, 136, 255)>{Grants Skill: Level 16 Consecrate}\n<rgb(136, 136, 255)>{40% more Spell Damage}\n<rgb(136, 136, 255)>{+314 to maximum Mana}\n<rgb(136, 136, 255)>{35% reduced Attribute Requirements}\n<rgb(136, 136, 255)>{+3 to Level of all Lightning Spell Skills}\n<rgb(136, 136, 255)>{Gain 25 Mana per enemy killed}\n<rgb(136, 136, 255)>{50% increased Exposure Effect}"},{"inventory_id":"BodyArmour1","slot_x":0,"additional_text":"<rgb(255, 255, 119)>{<b>{Rage Veil\nFlowing Raiment}}\n\n<rgb(184, 218, 241)>{36% increased Armour, Evasion and Energy Shield}\n<rgb(184, 218, 241)>{Bonded: +40 to maximum Life}\n<rgb(184, 218, 241)>{Bonded: +40 to maximum Mana}\n<rgb(136, 136, 255)>{41% increased Mana Regeneration Rate}\n<rgb(136, 136, 255)>{+12 to maximum Energy Shield}\n<rgb(136, 136, 255)>{+53 to Spirit}\n<rgb(136, 136, 255)>{+34% to Cold Resistance}\n<rgb(136, 136, 255)>{+31% to Lightning Resistance}\n<rgb(136, 136, 255)>{18.4 Life Regeneration per second}\n<rgb(136, 136, 255)>{16% increased Energy Shield}\n<rgb(136, 136, 255)>{+17 to maximum Life}"}]},"build8pt":{"name":"Spark Stormweaver (Fixed 8pt Target)","ascendancy":"Sorceress1","passives":[{"id":"energy_shield34_","weapon_set":0},{"id":"chill_and_freeze7","weapon_set":0},{"id":"spell_criticals2__","weapon_set":0},{"id":"witch_sorceress_notable2","weapon_set":0},{"id":"projectile_spells9","weapon_set":1},{"id":"intelligence43","weapon_set":0,"additional_text":"Intelligence"},{"id":"energy_shield35","weapon_set":0},{"id":"attributes1","weapon_set":0,"additional_text":"Strength"},{"id":"cold34","weapon_set":0},{"id":"chill_and_freeze5","weapon_set":0},{"id":"cold36","weapon_set":0},{"id":"spells18","weapon_set":0},{"id":"lightning44","weapon_set":1},{"id":"cold33","weapon_set":0},{"id":"elemental10","weapon_set":0},{"id":"cold37","weapon_set":1},{"id":"intelligence57","weapon_set":0,"additional_text":"Intelligence"},{"id":"lightning40","weapon_set":1},{"id":"elemental53","weapon_set":0},{"id":"energy_shield9","weapon_set":0},{"id":"energy_shield13","weapon_set":0},{"id":"elemental59","weapon_set":2},{"id":"lightning28","weapon_set":1},{"id":"elemental37_","weapon_set":1},{"id":"curses8","weapon_set":2},{"id":"intelligence79","weapon_set":0,"additional_text":"Intelligence"},{"id":"intelligence6","weapon_set":0,"additional_text":"Dexterity"},{"id":"energy_shield37","weapon_set":0},{"id":"intelligence60","weapon_set":0,"additional_text":"Intelligence"},{"id":"sorcerer_start2","weapon_set":0},{"id":"intelligence84","weapon_set":0,"additional_text":"Intelligence"},{"id":"lightning51","weapon_set":0},{"id":"chaos12","weapon_set":2},{"id":"AscendancySorceress1Small9","weapon_set":0},{"id":"intelligence68","weapon_set":0,"additional_text":"Intelligence"},{"id":"attributes57","weapon_set":0,"additional_text":"Intelligence"},{"id":"energy_shield10_","weapon_set":0},{"id":"lightning57","weapon_set":0},{"id":"elemental46","weapon_set":1},{"id":"curses18","weapon_set":2},{"id":"elemental6","weapon_set":0},{"id":"area_spells8_","weapon_set":2},{"id":"spells15","weapon_set":0},{"id":"chaos2","weapon_set":2},{"id":"cold32","weapon_set":0},{"id":"cold38","weapon_set":0},{"id":"elemental14","weapon_set":0},{"id":"elemental41_","weapon_set":1},{"id":"elemental21","weapon_set":0},{"id":"cold3","weapon_set":0},{"id":"cold2","weapon_set":0},{"id":"intelligence41__","weapon_set":0,"additional_text":"Intelligence"},{"id":"lightning45","weapon_set":1},{"id":"elemental60","weapon_set":2},{"id":"elemental35","weapon_set":0},{"id":"cast_speed4","weapon_set":0},{"id":"projectile_spells3","weapon_set":1},{"id":"elemental13","weapon_set":1},{"id":"lightning54","weapon_set":0},{"id":"curses7","weapon_set":2},{"id":"intelligence56","weapon_set":0,"additional_text":"Intelligence"},{"id":"cast_speed10","weapon_set":0},{"id":"curses16","weapon_set":2},{"id":"jewel_slot1976","weapon_set":0},{"id":"duration6","weapon_set":2},{"id":"cast_speed32","weapon_set":0},{"id":"area_spells11","weapon_set":2},{"id":"elemental61_","weapon_set":2},{"id":"lightning48","weapon_set":1},{"id":"cast_speed36_","weapon_set":0},{"id":"curses15","weapon_set":2},{"id":"chill_and_freeze6","weapon_set":0},{"id":"curses17","weapon_set":2},{"id":"lightning52","weapon_set":0},{"id":"spells10","weapon_set":0},{"id":"energy_shield22","weapon_set":0},{"id":"elemental33","weapon_set":1},{"id":"duration10","weapon_set":2},{"id":"chaos1","weapon_set":2},{"id":"archon8","weapon_set":0},{"id":"AscendancySorceress1Start_","weapon_set":0},{"id":"intelligence86","weapon_set":0,"additional_text":"Intelligence"},{"id":"lightning53","weapon_set":0},{"id":"energy_shield7","weapon_set":0},{"id":"archon11","weapon_set":0},{"id":"cold7","weapon_set":0},{"id":"spell_criticals1","weapon_set":0},{"id":"elemental40","weapon_set":1},{"id":"elemental12","weapon_set":1},{"id":"energy_shield36","weapon_set":0},{"id":"cold13","weapon_set":0},{"id":"attributes83","weapon_set":0,"additional_text":"Strength"},{"id":"duration12","weapon_set":2},{"id":"curses9","weapon_set":2},{"id":"projectile_spells1","weapon_set":1},{"id":"intelligence54","weapon_set":0,"additional_text":"Dexterity"},{"id":"intelligence59","weapon_set":0,"additional_text":"Intelligence"},{"id":"passive_keystone_elemental_equilibrium","weapon_set":0},{"id":"attributes21","weapon_set":0,"additional_text":"Dexterity"},{"id":"area_spells9","weapon_set":2},{"id":"intelligence52","weapon_set":0,"additional_text":"Intelligence"},{"id":"intelligence85","weapon_set":0,"additional_text":"Intelligence"},{"id":"chill_and_freeze4","weapon_set":0},{"id":"cast_speed15_","weapon_set":0},{"id":"energy_shield12","weapon_set":0},{"id":"attributes86","weapon_set":0,"additional_text":"Strength"},{"id":"AscendancySorceress1Notable9","weapon_set":0},{"id":"intelligence46","weapon_set":0,"additional_text":"Intelligence"},{"id":"elemental7","weapon_set":1},{"id":"elemental58_","weapon_set":2},{"id":"intelligence51","weapon_set":0,"additional_text":"Intelligence"},{"id":"cold11","weapon_set":0},{"id":"lightning46","weapon_set":0},{"id":"curses6","weapon_set":2},{"id":"witch_sorceress_notable1","weapon_set":0},{"id":"lightning56","weapon_set":0},{"id":"elemental36","weapon_set":2},{"id":"witch595","weapon_set":0},{"id":"intelligence53_","weapon_set":0,"additional_text":"Intelligence"},{"id":"elemental11_","weapon_set":1},{"id":"elemental22","weapon_set":1},{"id":"archon10","weapon_set":0},{"id":"chaos37","weapon_set":2},{"id":"passive_keystone_chaos_inoculation","weapon_set":0},{"id":"elemental51","weapon_set":1},{"id":"intelligence15","weapon_set":0,"additional_text":"Intelligence"},{"id":"intelligence16","weapon_set":0,"additional_text":"Intelligence"},{"id":"elemental39","weapon_set":1},{"id":"archon9","weapon_set":0},{"id":"intelligence71","weapon_set":0,"additional_text":"Dexterity"},{"id":"intelligence45","weapon_set":0,"additional_text":"Intelligence"},{"id":"elemental15","weapon_set":0},{"id":"area_spells24","weapon_set":2},{"id":"cold12","weapon_set":0},{"id":"fire34","weapon_set":1},{"id":"intelligence69","weapon_set":0,"additional_text":"Intelligence"},{"id":"energy_shield16","weapon_set":0},{"id":"intelligence58","weapon_set":0,"additional_text":"Intelligence"},{"id":"AscendancySorceress1Small5","weapon_set":0},{"id":"AscendancySorceress1Notable5","weapon_set":0},{"id":"AscendancySorceress1Small6","weapon_set":0},{"id":"AscendancySorceress1Notable6","weapon_set":0},{"id":"cold_penetration26","weapon_set":1},{"id":"intelligence103","weapon_set":0},{"id":"energy_shield44","weapon_set":0},{"id":"energy_shield33_","weapon_set":0},{"id":"AscendancySorceress1Small10","weapon_set":0},{"id":"AscendancySorceress1Notable10","weapon_set":0},{"id":"archon2_","weapon_set":0},{"id":"archon1","weapon_set":0}],"skills":[{"id":"Metadata/Items/Gems/SkillGemFrostBomb","additional_text":"Level 18, 20% Quality","support_skills":["Metadata/Items/Gem/SupportGemStripAway","Metadata/Items/Gems/SupportGemIngenuityTwo","Metadata/Items/Gems/SupportGemAdditionalRemnantTwo","Metadata/Items/Gems/SupportGemArcaneTempoThree"]},{"id":"Metadata/Items/Gems/SkillGemOrbOfStorms","additional_text":"Level 18, 20% Quality","support_skills":["Metadata/Items/Gems/SupportGemUnleash","Metadata/Items/Gems/SupportGemOverabundanceTwo","Metadata/Items/Gem/SupportGemConsideredCasting","Metadata/Items/Gem/SupportGemInnervate"]},{"id":"Metadata/Items/Gem/SkillGemConvalescence","additional_text":"Level 17","support_skills":["Metadata/Items/Gems/SupportGemIngenuityTwo","Metadata/Items/Gems/SupportGemPersistence"]},{"id":"Metadata/Items/Gem/SkillGemManaRemnants","additional_text":"Level 17, 20% Quality","support_skills":["Metadata/Items/Gem/SupportGemDissipateTwo","Metadata/Items/Gem/SupportGemInterlude","Metadata/Items/Gems/SupportGemAtmosphericMana","Metadata/Items/Gems/SupportGemAdditionalRemnantTwo"]},{"id":"Metadata/Items/Gem/SkillGemColdSnap","additional_text":"Level 18","support_skills":["Metadata/Items/Gems/SupportGemElementalFocus","Metadata/Items/Gem/SupportGemSpellCascade"]},{"id":"Metadata/Items/Gems/SkillGemSpark","additional_text":"Level 19, 20% Quality","support_skills":["Metadata/Items/Gem/SupportGemConsideredCasting","Metadata/Items/Gems/SupportGemRisingTempest","Metadata/Items/Gems/SupportGemArcaneTempoThree","Metadata/Items/Gems/SupportGemGlaciation","Metadata/Items/Gems/SupportGemVilentasPropulsion"]},{"id":"Metadata/Items/Gems/SkillGemManaTempest","additional_text":"Level 18, 20% Quality","support_skills":["Metadata/Items/Gems/SupportGemArcaneTempoThree","Metadata/Items/Gems/SupportGemIngenuityTwo","Metadata/Items/Gems/SupportGemInspirationTwo","Metadata/Items/Gem/SupportGemMorganasTempest"]},{"id":"Metadata/Items/Gems/SkillGemFirestorm","additional_text":"Level 19","support_skills":["Metadata/Items/Gem/SupportGemConsideredCasting","Metadata/Items/Gems/SupportGemControlledDestruction","Metadata/Items/Gems/SupportGemArcaneTempoThree","Metadata/Items/Gems/SupportGemRisingTempest"]},{"id":"Metadata/Items/Gem/SkillGemElementalWeakness","additional_text":"Level 18, 15% Quality","support_skills":["Metadata/Items/Gems/SupportGemMagnifiedEffectTwo","Metadata/Items/Gem/SupportGemFocusedCurse","Metadata/Items/Gems/SupportGemHeightenedCurse","Metadata/Items/Gems/SupportGemInspirationTwo"]}],"inventory_slots":[{"inventory_id":"Weapon1","slot_x":0,"additional_text":"<rgb(255, 255, 119)>{<b>{Glyph Chant\nDruidic Staff}}\n\n<rgb(184, 218, 241)>{Gain 16% of Damage as Extra Fire Damage}\n<rgb(184, 218, 241)>{+1 to Level of all Spell Skills}\n<rgb(184, 218, 241)>{Bonded: 30% increased Ignite Magnitude}\n<rgb(184, 218, 241)>{Bonded: Archon recovery period expires 30% faster}\n<rgb(136, 136, 255)>{Grants Skill: Level 17 Crushing Earth}\n<rgb(162, 145, 96)>{62% increased Mana Regeneration Rate}\n<rgb(162, 145, 96)>{Physical Spell Hits inflict Bleeding}\n<rgb(136, 136, 255)>{Gain 37% of Damage as Extra Lightning Damage}\n<rgb(136, 136, 255)>{57% more Spell Damage}\n<rgb(136, 136, 255)>{+4 to Level of all Spell Skills}\n<rgb(136, 136, 255)>{36% increased Cast Speed}"},{"inventory_id":"Helm1","slot_x":0,"additional_text":"<rgb(255, 255, 119)>{<b>{Onslaught Ward\nAncestral Tiara}}\n\n<rgb(184, 218, 241)>{20% increased Armour, Evasion and Energy Shield}\n<rgb(184, 218, 241)>{Bonded: +20 to maximum Life}\n<rgb(184, 218, 241)>{Bonded: +20 to maximum Mana}\n<rgb(162, 145, 96)>{+43 to Accuracy Rating}\n<rgb(162, 145, 96)>{15% increased Light Radius}\n<rgb(136, 136, 255)>{42% increased Energy Shield}\n<rgb(136, 136, 255)>{+168 to maximum Life}\n<rgb(136, 136, 255)>{+34 to maximum Mana}\n<rgb(136, 136, 255)>{18% increased Rarity of Items found}\n<rgb(136, 136, 255)>{+39% to Fire Resistance}\n<rgb(184, 218, 241)>{+33% to Lightning Resistance}"},{"inventory_id":"Amulet1","slot_x":0,"additional_text":"<rgb(255, 255, 119)>{<b>{Beast Charm\nStellar Amulet}}\n\n<rgb(184, 218, 241)>{Allocates Dominion}\n<rgb(136, 136, 255)>{+5 to all Attributes}\n<rgb(136, 136, 255)>{+175 to Accuracy Rating}\n<rgb(136, 136, 255)>{+160 to maximum Mana}\n<rgb(136, 136, 255)>{+39 to Spirit}\n<rgb(136, 136, 255)>{+2 to Level of all Spell Skills}\n<rgb(136, 136, 255)>{+22% to Lightning Resistance}\n<rgb(184, 218, 241)>{+32% to Cold Resistance}"},{"inventory_id":"Ring1","slot_x":0,"additional_text":"<rgb(175, 96, 37)>{<b>{Call of the Brotherhood\nTopaz Ring}}\n\n<rgb(136, 136, 255)>{+29% to Lightning Resistance}\n<rgb(136, 136, 255)>{100% of Lightning Damage Converted to Cold Damage}\n<rgb(136, 136, 255)>{+10 to Intelligence}\n<rgb(136, 136, 255)>{35% increased Mana Regeneration Rate}\n<rgb(136, 136, 255)>{22% increased Freeze Buildup}"},{"inventory_id":"Ring2","slot_x":0,"additional_text":"<rgb(255, 255, 119)>{<b>{Storm Whorl\nAmethyst Ring}}\n\n<rgb(136, 136, 255)>{+9% to Chaos Resistance}\n<rgb(162, 145, 96)>{27% increased Lightning Damage}\n<rgb(136, 136, 255)>{35% increased Cold Damage}\n<rgb(136, 136, 255)>{+147 to maximum Mana}\n<rgb(136, 136, 255)>{+34% to Lightning Resistance}\n<rgb(136, 136, 255)>{+13% to Fire and Chaos Resistances}\n<rgb(184, 218, 241)>{+33% to Fire Resistance}"},{"inventory_id":"Gloves1","slot_x":0,"additional_text":"<rgb(175, 96, 37)>{<b>{Blueflame Bracers\nGoldcast Cuffs}}\n\n<rgb(184, 218, 241)>{16% increased Armour, Evasion and Energy Shield}\n<rgb(184, 218, 241)>{Bonded: +20 to maximum Life}\n<rgb(184, 218, 241)>{Bonded: +20 to maximum Mana}\n<rgb(136, 136, 255)>{Grants Skill: Level 18 Frostflame}\n<rgb(136, 136, 255)>{159% increased Armour and Energy Shield}\n<rgb(136, 136, 255)>{100% of Fire Damage Converted to Cold Damage}\n<rgb(136, 136, 255)>{+23% to Fire Resistance}\n<rgb(136, 136, 255)>{+28% to Cold Resistance}\n<rgb(136, 136, 255)>{Cold Damage from Hits also Contributes to Flammability and Ignite Magnitudes}"},{"inventory_id":"Boots1","slot_x":0,"additional_text":"<rgb(255, 255, 119)>{<b>{Mind March\nLuxurious Slippers}}\n\n<rgb(184, 218, 241)>{18% increased Armour, Evasion and Energy Shield}\n<rgb(184, 218, 241)>{Bonded: +20 to maximum Life}\n<rgb(184, 218, 241)>{Bonded: +20 to maximum Mana}\n<rgb(136, 136, 255)>{25% increased Movement Speed}\n<rgb(136, 136, 255)>{39% increased Energy Shield}\n<rgb(136, 136, 255)>{+132 to maximum Life}\n<rgb(136, 136, 255)>{+33 to Intelligence}\n<rgb(136, 136, 255)>{+37% to Fire Resistance}\n<rgb(136, 136, 255)>{+17% to Cold Resistance}\n<rgb(136, 136, 255)>{+134 to Stun Threshold}"},{"inventory_id":"Belt1","slot_x":0,"additional_text":"<rgb(175, 96, 37)>{<b>{Mageblood\nUtility Belt}}\n\n<rgb(136, 136, 255)>{Has 1 Charm Slot}\n<rgb(136, 136, 255)>{20% of Flask Recovery applied Instantly}\n<rgb(136, 136, 255)>{Legacy of Gold}\n<rgb(136, 136, 255)>{Legacy of Gold}\n<rgb(136, 136, 255)>{Legacy of Granite}\n<rgb(136, 136, 255)>{Legacy of Diamond}\n<rgb(136, 136, 255)>{All Mage's Legacies have 46% increased effect per duplicate Mage's Legacy you have}"},{"inventory_id":"Flask1","slot_x":0,"additional_text":"<rgb(136, 136, 255)>{<b>{Abundant Transcendent Life Flask of the Copious}}\n\n<rgb(136, 136, 255)>{60% increased Amount Recovered}\n<rgb(136, 136, 255)>{36% increased maximum Charges}"},{"inventory_id":"Flask1","slot_x":1,"additional_text":"<rgb(136, 136, 255)>{<b>{Abundant Ultimate Mana Flask of the Endless}}\n\n<rgb(136, 136, 255)>{60% increased Amount Recovered}\n<rgb(136, 136, 255)>{42% increased Charges gained}"},{"inventory_id":"Flask1","slot_x":2,"additional_text":"<rgb(175, 96, 37)>{<b>{Ngamahu's Chosen\nRuby Charm}}\n\n<rgb(136, 136, 255)>{Used when you take Fire damage from a Hit}\n<rgb(136, 136, 255)>{33% increased maximum Charges}\n<rgb(136, 136, 255)>{Grants up to your maximum Rage on use}"},{"inventory_id":"Flask1","slot_x":3,"additional_text":"<rgb(136, 136, 255)>{<b>{Botanic Silver Charm of the Sylvan}}\n\n<rgb(136, 136, 255)>{Used when you are affected by a Slow}\n<rgb(136, 136, 255)>{Gains 0.25 Charges per Second}\n<rgb(136, 136, 255)>{Recover 219 Life when Used}"},{"inventory_id":"Weapon2","slot_x":0,"additional_text":"<rgb(255, 255, 119)>{<b>{Gloom Call\nSanctified Staff}}\n\n<rgb(136, 136, 255)>{Grants Skill: Level 16 Consecrate}\n<rgb(136, 136, 255)>{40% more Spell Damage}\n<rgb(136, 136, 255)>{+314 to maximum Mana}\n<rgb(136, 136, 255)>{35% reduced Attribute Requirements}\n<rgb(136, 136, 255)>{+3 to Level of all Lightning Spell Skills}\n<rgb(136, 136, 255)>{Gain 25 Mana per enemy killed}\n<rgb(136, 136, 255)>{50% increased Exposure Effect}"},{"inventory_id":"BodyArmour1","slot_x":0,"additional_text":"<rgb(255, 255, 119)>{<b>{Rage Veil\nFlowing Raiment}}\n\n<rgb(184, 218, 241)>{36% increased Armour, Evasion and Energy Shield}\n<rgb(184, 218, 241)>{Bonded: +40 to maximum Life}\n<rgb(184, 218, 241)>{Bonded: +40 to maximum Mana}\n<rgb(136, 136, 255)>{41% increased Mana Regeneration Rate}\n<rgb(136, 136, 255)>{+12 to maximum Energy Shield}\n<rgb(136, 136, 255)>{+53 to Spirit}\n<rgb(136, 136, 255)>{+34% to Cold Resistance}\n<rgb(136, 136, 255)>{+31% to Lightning Resistance}\n<rgb(136, 136, 255)>{18.4 Life Regeneration per second}\n<rgb(136, 136, 255)>{16% increased Energy Shield}\n<rgb(136, 136, 255)>{+17 to maximum Life}"}]}};
+
+/* ================== 1. CHECKLIST (LocalStorage) ================== */
+const STORAGE_KEY = 'spark_dominion_fix_checklist_v1';
+const checkItems = Array.from(document.querySelectorAll('.check-item'));
+let savedChecks = {};
+try { savedChecks = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) {}
+
+function syncChecklistUI() {
+  let done = 0;
+  checkItems.forEach(item => {
+    const id = item.dataset.id;
+    const cb = item.querySelector('input');
+    const checked = !!savedChecks[id];
+    cb.checked = checked;
+    item.classList.toggle('done', checked);
+    if (checked) done++;
+  });
+  const total = checkItems.length;
+  document.getElementById('top-progress').textContent = `${done} / ${total} fixed`;
+  document.getElementById('check-label').textContent = `${done} of ${total} completed`;
+  document.getElementById('check-bar').style.width = `${(done / total) * 100}%`;
+}
+
+checkItems.forEach(item => {
+  const id = item.dataset.id;
+  const cb = item.querySelector('input');
+  item.addEventListener('click', (e) => {
+    if (e.target !== cb) cb.checked = !cb.checked;
+    savedChecks[id] = cb.checked;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(savedChecks)); } catch (err) {}
+    syncChecklistUI();
+  });
+});
+
+function resetChecklist() {
+  savedChecks = {};
+  try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
+  syncChecklistUI();
+}
+syncChecklistUI();
+
+/* ================== 2. TOOLTIP HELPER ================== */
+const tooltip = document.getElementById('tooltip');
+function showTooltip(ev, name, tag, tagColor, stats) {
+  tooltip.style.display = 'block';
+  tooltip.innerHTML = `
+    <div class="tt-name">${name}</div>
+    <div class="tt-tag" style="color:${tagColor}">${tag}</div>
+    ${(stats && stats.length ? stats : ['Jewel / Start Node']).map(s => `<div class="tt-stat">&bull; ${s}</div>`).join('')}
+  `;
+  moveTooltip(ev);
+}
+function moveTooltip(ev) {
+  let left = ev.clientX + 16;
+  let top = ev.clientY + 16;
+  if (left + 320 > window.innerWidth) left = ev.clientX - 326;
+  if (top + 170 > window.innerHeight) top = ev.clientY - 170;
+  tooltip.style.left = Math.max(8, left) + 'px';
+  tooltip.style.top = Math.max(8, top) + 'px';
+}
+function hideTooltip() { tooltip.style.display = 'none'; }
+
+/* ================== 3. ASCENDANCY INTERACTIVE SVG ================== */
+const ASC_CONFIGS = {
+  broken: {
+    title: 'Current 6-Point Allocation — Shock Is Completely Disabled',
+    intro: 'With Call of the Brotherhood (100% Lightning to Cold) and Blueflame Bracers (100% Fire to Cold), 100% of your hit damage is Cold. Without Shaper of Storms, your spells deal 0 Lightning damage and cannot Shock.',
+    allocated: new Set(['AscendancySorceress1Start_','AscendancySorceress1Small9','AscendancySorceress1Notable9','AscendancySorceress1Small10','AscendancySorceress1Notable10']),
+    bad: new Set(['AscendancySorceress1Small1','AscendancySorceress1Notable1']),
+    added: new Set(),
+    bullets: [
+      { cls: 'bad', html: '<strong>Constant Gale (2 pts):</strong> Easily replaced by slotting Arcane Surge Support on Orb of Storms.' },
+      { cls: 'bad', html: '<strong>0% Shock Uptime:</strong> Disables Alternating Current (4 WS1 pts), Echoing Thunder (+30% Dmg), Innervate, 1 Stormbreaker stack, and all Shock CoEA energy.' },
+      { cls: 'gold', html: '<strong>Why 1-for-1 swap didn\'t fit:</strong> Shaper of Storms is a 4-point tier-2 node behind Strike Twice — it requires 4 points total.' }
+    ]
+  },
+  fixed6: {
+    title: 'Fixed 6-Point Allocation — Do This Right Now',
+    intro: 'Refund Constant Gale (2) + Refracted Infusion (2) to take Strike Twice (2) &rarr; Shaper of Storms (4 total) alongside Storm\'s Recollection (2) = 6 points. Slot Arcane Surge Support into Orb of Storms.',
+    allocated: new Set(['AscendancySorceress1Start_','AscendancySorceress1Small9','AscendancySorceress1Notable9','AscendancySorceress1Small5','AscendancySorceress1Notable5','AscendancySorceress1Small6','AscendancySorceress1Notable6']),
+    bad: new Set(['AscendancySorceress1Small1','AscendancySorceress1Notable1']),
+    added: new Set(),
+    bullets: [
+      { cls: 'good', html: '<strong>Double Shock Activated:</strong> Every Cold Spark, Orb, and Firestorm now applies two Shocks simultaneously, unlocking Alternating Current, Echoing Thunder, Innervate, Stormbreaker, and huge CoEA energy.' },
+      { cls: '', html: '<strong>Cold Infusions still work without Refracted Infusion:</strong> Orb of Storms (and Snap on Shocked targets) creates Lightning Remnants &rarr; Elemental Equilibrium converts them to Cold Infusions for Spark.' },
+      { cls: '', html: '<strong>Fire Infusions still work:</strong> Snap on Frozen targets + Frost Bomb create Cold Remnants &rarr; Elemental Equilibrium converts them to Fire Infusions for Comet. Storm\'s Recollection doubles every Remnant.' }
+    ]
+  },
+  target8: {
+    title: 'Full 8-Point Endgame Setup — After Trial 4',
+    intro: 'As soon as you finish Trial 4 (7th &amp; 8th Ascendancy points), allocate Refracted Infusion (2 pts) right back on top for the exact Mobalytics endgame configuration.',
+    allocated: new Set(['AscendancySorceress1Start_','AscendancySorceress1Small9','AscendancySorceress1Notable9','AscendancySorceress1Small5','AscendancySorceress1Notable5','AscendancySorceress1Small6','AscendancySorceress1Notable6']),
+    bad: new Set(),
+    added: new Set(['AscendancySorceress1Small10','AscendancySorceress1Notable10']),
+    bullets: [
+      { cls: 'good', html: '<strong>Strike Twice + Shaper of Storms (4 pts):</strong> All Cold hits inflict two Shocks and full Chill scaling.' },
+      { cls: 'good', html: '<strong>Storm\'s Recollection (2 pts):</strong> +50% Remnant pickup radius and every Mana / Infusion Remnant reappears 3s later.' },
+      { cls: 'gold', html: '<strong>Refracted Infusion (2 pts — Trial 4):</strong> Every Infusion picked up grants another different Infusion, keeping Spark and Comet permanently infused.' }
+    ]
+  }
+};
+
+function renderAscendancy(mode) {
+  const cfg = ASC_CONFIGS[mode];
+  const svg = document.getElementById('asc-svg');
+  const ns = 'http://www.w3.org/2000/svg';
+  svg.innerHTML = '';
+
+  const nodes = TREE_DATA.ascNodes;
+  const edges = TREE_DATA.ascEdges;
+  const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
+  const xs = nodes.map(n => n.x), ys = nodes.map(n => n.y);
+  const padX = 480, padY = 340;
+  const minX = Math.min(...xs) - padX, minY = Math.min(...ys) - padY;
+  const w = (Math.max(...xs) - Math.min(...xs)) + padX * 2;
+  const h = (Math.max(...ys) - Math.min(...ys)) + padY * 2 + 120;
+  svg.setAttribute('viewBox', `${minX} ${minY} ${w} ${h}`);
+
+  const gE = document.createElementNS(ns, 'g');
+  edges.forEach(e => {
+    const a = byId[e.a], b = byId[e.b];
+    if (!a || !b) return;
+    const bothAlloc = (cfg.allocated.has(a.sid) || cfg.added.has(a.sid)) && (cfg.allocated.has(b.sid) || cfg.added.has(b.sid));
+    const hasBad = cfg.bad.has(a.sid) || cfg.bad.has(b.sid);
+    const hasAdded = cfg.added.has(a.sid) || cfg.added.has(b.sid);
+    const line = document.createElementNS(ns, 'line');
+    line.setAttribute('x1', a.x); line.setAttribute('y1', a.y);
+    line.setAttribute('x2', b.x); line.setAttribute('y2', b.y);
+    line.setAttribute('stroke', hasBad ? '#ef6461' : (hasAdded && bothAlloc ? '#34d399' : (bothAlloc ? '#7cd4f8' : '#2a394e')));
+    line.setAttribute('stroke-width', (bothAlloc || hasBad) ? '22' : '12');
+    line.setAttribute('stroke-opacity', (bothAlloc || hasBad) ? '0.92' : '0.55');
+    if (hasBad) line.setAttribute('stroke-dasharray', '24 16');
+    gE.appendChild(line);
+  });
+  svg.appendChild(gE);
+
+  const gN = document.createElementNS(ns, 'g');
+  const gL = document.createElementNS(ns, 'g');
+  nodes.forEach(n => {
+    const isAlloc = cfg.allocated.has(n.sid);
+    const isBad = cfg.bad.has(n.sid);
+    const isAdd = cfg.added.has(n.sid);
+    const r = n.start ? 78 : (n.notable ? 64 : 36);
+    const col = isBad ? '#ef6461' : (isAdd ? '#34d399' : (isAlloc ? '#7cd4f8' : '#263447'));
+    const tag = isBad ? 'Refund / Unused' : (isAdd ? 'Trial 4 (7th-8th pts)' : (isAlloc ? 'Allocated' : 'Unallocated'));
+
+    if (isAlloc || isBad || isAdd) {
+      const halo = document.createElementNS(ns, 'circle');
+      halo.setAttribute('cx', n.x); halo.setAttribute('cy', n.y); halo.setAttribute('r', r + 28);
+      halo.setAttribute('fill', col); halo.setAttribute('fill-opacity', '0.18');
+      gN.appendChild(halo);
+    }
+    const c = document.createElementNS(ns, 'circle');
+    c.setAttribute('cx', n.x); c.setAttribute('cy', n.y); c.setAttribute('r', r);
+    c.setAttribute('fill', (isAlloc || isBad || isAdd) ? col : '#121b28');
+    c.setAttribute('stroke', (isAlloc || isBad || isAdd) ? '#ffffff' : '#4a607c');
+    c.setAttribute('stroke-width', n.notable || n.start ? '12' : '7');
+    c.style.cursor = 'pointer';
+    c.addEventListener('mouseenter', ev => showTooltip(ev, n.name, tag, col, n.stats));
+    c.addEventListener('mousemove', moveTooltip);
+    c.addEventListener('mouseleave', hideTooltip);
+    gN.appendChild(c);
+
+    if (n.notable || n.start) {
+      const t = document.createElementNS(ns, 'text');
+      t.setAttribute('x', n.x);
+      t.setAttribute('y', n.start ? n.y + r + 88 : n.y - r - 30);
+      t.setAttribute('text-anchor', 'middle');
+      t.setAttribute('fill', (isAlloc || isBad || isAdd) ? '#eef3f8' : '#7389a3');
+      t.setAttribute('font-size', n.start ? '74' : '68');
+      t.setAttribute('font-weight', (isAlloc || isBad || isAdd) ? '700' : '500');
+      t.setAttribute('paint-order', 'stroke');
+      t.setAttribute('stroke', '#0b111a');
+      t.setAttribute('stroke-width', '22');
+      t.textContent = n.name;
+      gL.appendChild(t);
+    }
+  });
+  svg.appendChild(gN);
+  svg.appendChild(gL);
+
+  const panel = document.getElementById('asc-explanation');
+  panel.innerHTML = `
+    <h3>${cfg.title}</h3>
+    <p>${cfg.intro}</p>
+    <ul class="asc-bullets">
+      ${cfg.bullets.map(b => `<li class="${b.cls}">${b.html}</li>`).join('')}
+    </ul>
+  `;
+}
+
+document.querySelectorAll('#ascendancy .seg-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#ascendancy .seg-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderAscendancy(btn.dataset.mode);
+  });
+});
+renderAscendancy('fixed6');
+
+/* ================== 4. DOMINION & COLD RES LAB ================== */
+let labWS = 1;
+function setLabWS(ws) {
+  labWS = ws;
+  document.querySelectorAll('#dominion [data-ws]').forEach(b => b.classList.toggle('active', Number(b.dataset.ws) === ws));
+  updateDominionLab();
+}
+
+function updateDominionLab() {
+  const archonUp = document.getElementById('opt-archon-up').checked;
+  const hasArchon1 = document.getElementById('opt-archon1').checked;
+  const beltArchon = Number(document.getElementById('opt-belt-archon').value);
+  const extraCold = Number(document.getElementById('opt-extra-cold').value);
+
+  document.getElementById('val-belt-archon').textContent = `${beltArchon}%`;
+  document.getElementById('val-extra-cold').textContent = `+${extraCold}%`;
+
+  const totalInc = 40 + (hasArchon1 ? 10 : 0) + beltArchon;
+  const effMult = (1 + totalInc / 100) * 0.34; // 66% less from Dominion
+  const multPct = (effMult * 100).toFixed(1);
+  const moreDmg = (25 * effMult).toFixed(1);
+  const moreAil = Math.floor(100 * effMult);
+  const invigRes = archonUp ? Math.floor(20 * effMult) : 0;
+  const invigMs = archonUp ? Math.floor(10 * effMult) : 0;
+
+  document.getElementById('out-mult').textContent = `${multPct}%`;
+  document.getElementById('out-inc').textContent = `Total +${totalInc}% inc`;
+  document.getElementById('out-dmg').textContent = archonUp ? `+${moreDmg}%` : '0%';
+  document.getElementById('out-ail').textContent = archonUp ? `+${moreAil}% Freeze / Shock` : 'Archon inactive';
+  document.getElementById('out-invig-res').textContent = `+${invigRes}% Res`;
+  document.getElementById('out-invig-ms').textContent = `+${invigMs}% Move Speed`;
+
+  const wsRes = labWS === 1 ? 5 : 0; // All Natural on WS1 only
+  const baseBonus = -60 + 5 + 3 + wsRes + invigRes; // -60 endgame + 5 Act4 + 3 Elemental Force + All Natural + Invigorating Archon
+  const fire = 145 + baseBonus;
+  const cold = 111 + extraCold + baseBonus;
+  const light = 149 + baseBonus;
+
+  const rows = [
+    { name: 'Fire Resistance', val: fire, color: '#f97316', note: `Gear 145%` },
+    { name: 'Cold Resistance', val: cold, color: '#38bdf8', note: `Gear ${111 + extraCold}%` },
+    { name: 'Lightning Resistance', val: light, color: '#facc15', note: `Gear 149%` },
+  ];
+
+  const container = document.getElementById('res-bars');
+  container.innerHTML = rows.map(r => {
+    const capped = r.val >= 75;
+    const width = Math.max(0, Math.min(100, r.val));
+    const badge = capped
+      ? `<span class="pill pill-ok">Capped (${r.val}%)</span>`
+      : `<span class="pill pill-bad">Undercap: ${r.val}% (need +${75 - r.val}%)</span>`;
+    return `
+      <div class="res-item">
+        <div class="res-top">
+          <span><strong>${r.name}</strong> <span style="color:var(--ink-dim);font-size:12px">(${r.note})</span></span>
+          ${badge}
+        </div>
+        <div class="res-bar-outer">
+          <div class="res-cap-mark" title="75% cap"></div>
+          <div class="res-bar-inner" style="width:${width}%;background:${capped ? r.color : '#ef6461'}"></div>
+        </div>
+      </div>
+    `;
+  }).join('') + `
+    <div class="res-item" style="margin-top:4px;padding-top:10px;border-top:1px solid var(--line)">
+      <div class="res-top">
+        <span><strong>Chaos Resistance</strong> <span style="color:var(--ink-dim);font-size:12px">(Chaos Inoculation)</span></span>
+        <span class="pill pill-ok">100% Immune</span>
+      </div>
+    </div>
+  `;
+}
+
+['opt-archon-up','opt-archon1','opt-belt-archon','opt-extra-cold'].forEach(id => {
+  document.getElementById(id).addEventListener('input', updateDominionLab);
+  document.getElementById(id).addEventListener('change', updateDominionLab);
+});
+updateDominionLab();
+
+/* ================== 5. INTERACTIVE MAIN PASSIVE TREE DIFF ================== */
+const mainSvg = document.getElementById('main-tree-svg');
+let mainVB = [...TREE_DATA.bbox];
+function applyMainVB() { mainSvg.setAttribute('viewBox', mainVB.join(' ')); }
+
+(function buildMainTree() {
+  const ns = 'http://www.w3.org/2000/svg';
+  const nodeById = Object.fromEntries(TREE_DATA.nodes.map(n => [n.id, n]));
+  const colorMap = {
+    move_ws2: '#f59e0b',
+    add_ws1: '#38bdf8',
+    opt_es: '#34d399',
+    opt_archon: '#e2b86b',
+    opt_alt: '#2dd4bf',
+    keep_ws0: '#8ba3c2',
+    keep_ws1: '#60a5fa',
+    keep_ws2: '#a78bfa',
+    context: '#243144'
+  };
+  const labelMap = {
+    move_ws2: 'MOVE: Main Tree (WS0) -> Weapon Set 2',
+    add_ws1: 'ADD NOW: Weapon Set 1 (+1 unused pt)',
+    opt_es: 'RECOMMENDED: Spend 3 Freed Main Points (Patient Barrier)',
+    opt_archon: 'ARCHON SCALING: +15% Duration -> +10% Effect (2 pts)',
+    opt_alt: 'OPTIONAL: Next Level-Ups (Abasement / Efficient Casting)',
+    keep_ws0: 'KEEP (WS0 — Main Tree)',
+    keep_ws1: 'KEEP (WS1 — Spark / Main DPS)',
+    keep_ws2: 'KEEP (WS2 — Curse / Exposure)',
+    context: 'Unallocated Neighbor'
+  };
+
+  const gE = document.createElementNS(ns, 'g');
+  TREE_DATA.edges.forEach(e => {
+    const a = nodeById[e.a], b = nodeById[e.b];
+    if (!a || !b) return;
+    const line = document.createElementNS(ns, 'line');
+    line.setAttribute('x1', a.x); line.setAttribute('y1', a.y);
+    line.setAttribute('x2', b.x); line.setAttribute('y2', b.y);
+    const col = colorMap[e.c] || '#243144';
+    const isHighlight = ['move_ws2','add_ws1','opt_es','opt_archon','opt_alt'].includes(e.c);
+    line.setAttribute('stroke', col);
+    line.setAttribute('stroke-width', e.c === 'context' ? '14' : (isHighlight ? '34' : '22'));
+    line.setAttribute('stroke-opacity', e.c === 'context' ? '0.32' : '0.88');
+    if (e.c === 'opt_es' || e.c === 'opt_archon' || e.c === 'opt_alt') line.setAttribute('stroke-dasharray', '44 26');
+    gE.appendChild(line);
+  });
+  mainSvg.appendChild(gE);
+
+  const gN = document.createElementNS(ns, 'g');
+  const gL = document.createElementNS(ns, 'g');
+  TREE_DATA.nodes.forEach(n => {
+    const col = colorMap[n.cat] || '#666';
+    const isHighlight = ['move_ws2','add_ws1','opt_es','opt_archon','opt_alt'].includes(n.cat);
+    const r = n.kind === 'keystone' ? 115 : (n.kind === 'notable' ? 88 : (n.kind === 'jewel' ? 82 : (n.cat === 'context' ? 36 : 56)));
+
+    if (isHighlight) {
+      const halo = document.createElementNS(ns, 'circle');
+      halo.setAttribute('cx', n.x); halo.setAttribute('cy', n.y); halo.setAttribute('r', r + 52);
+      halo.setAttribute('fill', col); halo.setAttribute('fill-opacity', '0.24');
+      gN.appendChild(halo);
+    }
+
+    const c = document.createElementNS(ns, 'circle');
+    c.setAttribute('cx', n.x); c.setAttribute('cy', n.y); c.setAttribute('r', r);
+    c.setAttribute('fill', n.cat === 'context' ? '#121b28' : col);
+    c.setAttribute('stroke', n.cat === 'context' ? '#364962' : '#ffffff');
+    c.setAttribute('stroke-width', n.kind === 'notable' || n.kind === 'keystone' ? '18' : '10');
+    c.style.cursor = 'pointer';
+    c.addEventListener('mouseenter', ev => showTooltip(ev, n.name, labelMap[n.cat], col, n.stats));
+    c.addEventListener('mousemove', moveTooltip);
+    c.addEventListener('mouseleave', hideTooltip);
+    gN.appendChild(c);
+
+    if (n.important && n.cat !== 'context') {
+      const t = document.createElementNS(ns, 'text');
+      t.setAttribute('x', n.x);
+      t.setAttribute('y', n.y - r - 36);
+      t.setAttribute('text-anchor', 'middle');
+      t.setAttribute('fill', isHighlight ? col : '#d8e4f2');
+      t.setAttribute('font-size', isHighlight ? '155' : '125');
+      t.setAttribute('font-weight', '700');
+      t.setAttribute('paint-order', 'stroke');
+      t.setAttribute('stroke', '#090e16');
+      t.setAttribute('stroke-width', '38');
+      t.textContent = n.name;
+      gL.appendChild(t);
+    }
+  });
+  mainSvg.appendChild(gN);
+  mainSvg.appendChild(gL);
+  applyMainVB();
+})();
+
+let dragging = false, sx = 0, sy = 0, svb = null;
+mainSvg.addEventListener('mousedown', e => { dragging = true; sx = e.clientX; sy = e.clientY; svb = [...mainVB]; });
+window.addEventListener('mousemove', e => {
+  if (!dragging) return;
+  const rect = mainSvg.getBoundingClientRect();
+  const dx = (e.clientX - sx) * (svb[2] / rect.width);
+  const dy = (e.clientY - sy) * (svb[3] / rect.height);
+  mainVB = [svb[0] - dx, svb[1] - dy, svb[2], svb[3]];
+  applyMainVB();
+});
+window.addEventListener('mouseup', () => dragging = false);
+mainSvg.addEventListener('wheel', e => {
+  e.preventDefault();
+  const factor = e.deltaY > 0 ? 1.15 : 0.87;
+  const rect = mainSvg.getBoundingClientRect();
+  const mx = mainVB[0] + ((e.clientX - rect.left) / rect.width) * mainVB[2];
+  const my = mainVB[1] + ((e.clientY - rect.top) / rect.height) * mainVB[3];
+  mainVB = [mx - (mx - mainVB[0]) * factor, my - (my - mainVB[1]) * factor, mainVB[2] * factor, mainVB[3] * factor];
+  applyMainVB();
+}, { passive: false });
+
+function zoomMain(factor) {
+  const cx = mainVB[0] + mainVB[2] / 2, cy = mainVB[1] + mainVB[3] / 2;
+  const nw = mainVB[2] * factor, nh = mainVB[3] * factor;
+  mainVB = [cx - nw / 2, cy - nh / 2, nw, nh];
+  applyMainVB();
+}
+function resetMainTree() { mainVB = [...TREE_DATA.bbox]; applyMainVB(); }
+function focusCat(cat) {
+  const arr = TREE_DATA.nodes.filter(n => n.cat === cat);
+  if (!arr.length) return;
+  const xs = arr.map(n => n.x), ys = arr.map(n => n.y);
+  const pad = 1600;
+  const minX = Math.min(...xs) - pad, maxX = Math.max(...xs) + pad;
+  const minY = Math.min(...ys) - pad, maxY = Math.max(...ys) + pad;
+  mainVB = [minX, minY, Math.max(3200, maxX - minX), Math.max(2400, maxY - minY)];
+  applyMainVB();
+}
+
+/* ================== 6. SKILL GEMS TABLE ================== */
+const SKILLS = [
+  {
+    name: 'Cast on Elemental Ailment', meta: '100 Spirit · 20% Quality', group: 'spirit', ws: 'Both Sets',
+    curr: 'Not shown in .build export — Snap (L18) appeared standalone with Elemental Focus + Spell Cascade',
+    target: [
+      { t: '1st: Snap (L19 Q20)', c: 'gem-order' },
+      { t: '2nd: Comet (L20 Q20)', c: 'gem-order' },
+      { t: 'Elemental Focus [B]', c: 'gem-b' },
+      { t: 'Spell Cascade [B]', c: 'gem-b' },
+      { t: "+ Uhtred's Augury [R]", c: 'gem-add' }
+    ]
+  },
+  {
+    name: 'Spark', meta: 'Main Clear · Level 19 Q20 -> L20 Q20', group: 'ws1', ws: 'Set 1 Only',
+    curr: 'Considered Casting, Rising Tempest, Shifting Rapid Casting, Freeze, Vilenta\'s Propulsion',
+    target: [
+      { t: 'Shifting Rapid Casting [B]', c: 'gem-b' },
+      { t: 'Considered Casting [B]', c: 'gem-b' },
+      { t: "Vilenta's Propulsion [B]", c: 'gem-b' },
+      { t: 'Controlled Destruction / Rising Tempest [B]', c: 'gem-b' },
+      { t: 'Freeze -> Ice Bite II [B] (once comfy)', c: 'gem-add' }
+    ]
+  },
+  {
+    name: 'Orb of Storms', meta: 'Arcane Surge + Cold Infusions · L18 Q20', group: 'ws1', ws: 'Set 1 Only',
+    curr: 'Unleash, Overabundance II, Considered Casting, Innervate (missing 5th link)',
+    target: [
+      { t: 'Unleash [B]', c: 'gem-b' },
+      { t: 'Overabundance II [G]', c: 'gem-g' },
+      { t: 'Considered Casting [B]', c: 'gem-b' },
+      { t: 'Innervate [G]', c: 'gem-g' },
+      { t: '+ Arcane Surge [B] (replaces Constant Gale!)', c: 'gem-add' }
+    ]
+  },
+  {
+    name: 'Mana Tempest', meta: 'Burst Clear · L18 Q20', group: 'ws1', ws: 'Set 1 Only',
+    curr: 'Shifting Rapid Casting, Cooldown Recovery II, Efficiency II, Morgana\'s Tempest (missing 5th)',
+    target: [
+      { t: 'Shifting Rapid Casting [B]', c: 'gem-b' },
+      { t: 'Cooldown Recovery II [G]', c: 'gem-g' },
+      { t: 'Efficiency II [R]', c: 'gem-r' },
+      { t: "Morgana's Tempest [B]", c: 'gem-b' },
+      { t: '+ Reprieve [B]', c: 'gem-add' }
+    ]
+  },
+  {
+    name: 'Firestorm', meta: 'Single Target · L19', group: 'ws1', ws: 'Set 1 Only',
+    curr: 'Considered Casting, Controlled Destruction, Shifting Rapid Casting, Rising Tempest',
+    target: [
+      { t: 'Shifting Rapid Casting [B]', c: 'gem-b' },
+      { t: 'Controlled Destruction [B]', c: 'gem-b' },
+      { t: 'Considered Casting [B]', c: 'gem-b' },
+      { t: 'Rising Tempest [B]', c: 'gem-b' },
+      { t: '+ Fire Mastery [R]', c: 'gem-add' }
+    ]
+  },
+  {
+    name: 'Elemental Weakness', meta: 'Boss Curse · L18 Q15', group: 'ws2', ws: 'Set 2 Only',
+    curr: 'Magnified Area II, Focused Curse, Heightened Curse, Efficiency II',
+    target: [
+      { t: 'Focused Curse [B]', c: 'gem-b' },
+      { t: 'Heightened Curse [B]', c: 'gem-b' },
+      { t: 'Magnified Area II / Expanse [B]', c: 'gem-b' },
+      { t: 'Efficiency II [R]', c: 'gem-r' },
+      { t: '+ Cursed Ground [B]', c: 'gem-add' }
+    ]
+  },
+  {
+    name: 'Frost Bomb', meta: 'Exposure + Cold Remnants · L18 Q20', group: 'ws2', ws: 'Set 2 Only',
+    curr: 'Potent Exposure, Cooldown Recovery II, Abundant Remnants II, Shifting Rapid Casting',
+    target: [
+      { t: 'Potent Exposure [B]', c: 'gem-b' },
+      { t: 'Cooldown Recovery II [G]', c: 'gem-g' },
+      { t: 'Abundant Remnants II [B]', c: 'gem-b' },
+      { t: 'Shifting Rapid Casting [B]', c: 'gem-b' }
+    ]
+  },
+  {
+    name: 'Sigil of Power', meta: 'Requires WS2 Chiming Staff', group: 'ws2', ws: 'Set 2 Only',
+    curr: 'Missing — Sanctified Staff grants Consecrate instead',
+    target: [
+      { t: '+ Prolonged Duration II [R]', c: 'gem-add' },
+      { t: '+ Magnified Area II [B]', c: 'gem-add' },
+      { t: '+ Shifting Rapid Casting [B]', c: 'gem-add' }
+    ]
+  },
+  {
+    name: 'Mana Remnants', meta: '60 Spirit total (30 + 30 Atmospheric) · L17 Q20', group: 'spirit', ws: 'Both Sets',
+    curr: 'Harmonic Remnants II, Remnant Potency, Atmospheric Mana, Abundant Remnants II',
+    target: [
+      { t: 'Abundant Remnants II [B]', c: 'gem-b' },
+      { t: 'Harmonic Remnants II [B]', c: 'gem-b' },
+      { t: 'Remnant Potency [R]', c: 'gem-r' },
+      { t: 'Atmospheric Mana [B] (+30 Spirit)', c: 'gem-b' }
+    ]
+  },
+  {
+    name: 'Convalescence', meta: '30 Spirit · Instant ES Recharge · L17', group: 'spirit', ws: 'Both Sets',
+    curr: 'Cooldown Recovery II, Prolonged Duration I',
+    target: [
+      { t: 'Cooldown Recovery II [G]', c: 'gem-g' },
+      { t: 'Upgrade: Prolonged Duration II [R]', c: 'gem-add' },
+      { t: 'Later: Second Wind II [G]', c: 'gem-g' }
+    ]
+  }
+];
+
+function renderSkills(filter) {
+  const tbody = document.getElementById('skill-tbody');
+  const rows = filter === 'all' ? SKILLS : SKILLS.filter(s => s.group === filter);
+  tbody.innerHTML = rows.map(s => {
+    const wsClass = s.group === 'ws1' ? 'pill-frost' : (s.group === 'ws2' ? 'pill-violet' : 'pill-amber');
+    return `
+      <tr>
+        <td><strong>${s.name}</strong><br><span style="font-size:12px;color:var(--ink-dim)">${s.meta}</span></td>
+        <td><span class="pill ${wsClass}">${s.ws}</span></td>
+        <td style="color:var(--ink-soft)">${s.curr}</td>
+        <td>${s.target.map(g => `<span class="gem-chip ${g.c}">${g.t}</span>`).join('')}</td>
+      </tr>
+    `;
+  }).join('');
+}
+document.querySelectorAll('#skill-filters .seg-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#skill-filters .seg-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderSkills(btn.dataset.filter);
+  });
+});
+renderSkills('all');
+
+/* ================== 7. DOWNLOAD .BUILD & COPY SUMMARY ================== */
+function downloadBuild(which) {
+  const obj = which === '6pt' ? TREE_DATA.build6pt : TREE_DATA.build8pt;
+  const fname = which === '6pt' ? 'Spark_Stormweaver_Fixed_6pt.build' : 'Spark_Stormweaver_Target_8pt.build';
+  const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = fname;
+  a.click();
+}
+
+const DISCORD_SUMMARY = `Quick Spark Stormweaver Fix List (post-Dominion):
+1. ASCENDANCY (6 pts -> 8 pts): Drop Constant Gale (2) + Refracted Infusion (2) -> Strike Twice (2) + Shaper of Storms (4) + Storm's Recollection (2). Put Arcane Surge support on Orb of Storms. Add Refracted Infusion back after Trial 4.
+2. PASSIVE TREE (FREE): Move 3x Curse Duration nodes from Main Tree -> WS2 (frees 3 Main pts -> Patient Barrier). Spend 1 unused WS1 pt on Glaciation (1 pt from Cold Damage).
+3. DOMINION & COLD RES: Dominion cuts Invigorating Archon from +28% to +9% Res -> you're Cold Res undercapped (73% WS1 / 68% WS2). Keep >=90 Spirit across Chest + Amulet (>=190 total).
+4. GEMS: Confirm Cast on Elemental Ailment (20%Q, Both Sets) has Snap BEFORE Comet + Elemental Focus + Spell Cascade + Uhtred's Augury. Add 5th links: Arcane Surge (OoS), Reprieve (Mana Tempest), Cursed Ground (Ele Weakness), Fire Mastery (Firestorm).
+5. 2-MIN FIXES: Roll Seething (Instant) Mana Flask, swap dead Charms to Nascent Hope + Mana Silver Charm, swap WS2 Sanctified Staff -> Chiming Staff (45-55% Exposure Effect for Sigil of Power).
+6. GEAR: Rare 2-slot Belt with 20-39% Archon Buff Effect + Cold Res (or Divine Mageblood for Silver/Quicksilver/Bismuth). Upgrade CI ES: Sacramental Robe (>=51 Spirit + Cold Res) -> 350-450+ ES Helm -> 30% MS Boots -> Pearl Ring (27% Lightning Dmg & Chaos Res are dead).`;
+
+document.getElementById('copy-summary-btn').addEventListener('click', async function() {
+  try {
+    await navigator.clipboard.writeText(DISCORD_SUMMARY);
+    const orig = this.textContent;
+    this.textContent = 'Copied to Clipboard';
+    setTimeout(() => { this.textContent = orig; }, 1800);
+  } catch (e) {
+    window.prompt('Copy summary:', DISCORD_SUMMARY);
+  }
+});
+</script>
+</body>
+</html>
