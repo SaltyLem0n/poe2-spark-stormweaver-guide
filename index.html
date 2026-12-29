@@ -64,28 +64,30 @@
     border-bottom: 1px solid var(--line);
   }
   .topbar-inner {
-    max-width: 1200px; margin: 0 auto; padding: 12px 24px;
-    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    max-width: 1220px; margin: 0 auto; padding: 11px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: nowrap;
   }
   .brand {
-    display: flex; align-items: baseline; gap: 12px;
+    display: flex; align-items: baseline; gap: 10px; white-space: nowrap; flex-shrink: 0;
   }
   .brand-title {
-    font-family: var(--font-display); font-size: 16px; font-weight: 700;
+    font-family: var(--font-display); font-size: 15.5px; font-weight: 700;
     color: var(--ink); letter-spacing: 0.02em;
   }
   .brand-tag {
-    font-size: 12.5px; color: var(--amber); font-weight: 500;
+    font-size: 12px; color: var(--amber); font-weight: 500;
   }
   .nav-links {
-    display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
+    display: flex; align-items: center; gap: 2px; flex-wrap: nowrap;
   }
   .nav-links a {
-    padding: 6px 11px; border-radius: 6px; font-size: 13.5px; font-weight: 500;
+    padding: 5px 9px; border-radius: 6px; font-size: 13px; font-weight: 500; white-space: nowrap;
     color: var(--ink-soft); transition: background 0.15s, color 0.15s;
   }
   .nav-links a:hover { background: rgba(124, 212, 248, 0.08); color: var(--ink); text-decoration: none; }
-  .top-actions { display: flex; align-items: center; gap: 10px; }
+  .top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; white-space: nowrap; }
+  @media (max-width: 1220px) { .brand-tag { display: none; } }
+  @media (max-width: 980px) { .topbar-inner { flex-wrap: wrap; } .nav-links { flex-wrap: wrap; } }
   .progress-pill {
     font-size: 12.5px; font-weight: 600; color: var(--jade);
     background: var(--jade-soft); border: 1px solid rgba(52, 211, 153, 0.28);
@@ -233,15 +235,15 @@
     display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 24px; align-items: stretch;
   }
   .asc-canvas-box {
-    position: relative; background: radial-gradient(circle at 50% 62%, #152236 0%, #0c131e 100%);
-    border: 1px solid var(--line); border-radius: 10px; min-height: 410px; overflow: hidden;
+    display: flex; flex-direction: column;
+    background: radial-gradient(circle at 50% 45%, #152236 0%, #0c131e 100%);
+    border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
   }
-  #asc-svg { width: 100%; height: 100%; min-height: 410px; display: block; }
+  #asc-svg { width: 100%; flex: 1; min-height: 390px; display: block; }
   .asc-legend {
-    position: absolute; bottom: 12px; left: 12px; right: 12px;
     display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;
-    background: rgba(11, 17, 26, 0.86); border: 1px solid var(--line);
-    border-radius: 7px; padding: 7px 12px; font-size: 12px; color: var(--ink-soft);
+    background: var(--inset); border-top: 1px solid var(--line);
+    padding: 9px 12px; font-size: 12px; color: var(--ink-soft);
   }
   .asc-legend span { display: inline-flex; align-items: center; gap: 6px; }
   .swatch { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
@@ -323,10 +325,11 @@
   .focus-btn .fd { font-size: 12px; color: var(--ink-soft); margin-top: 3px; line-height: 1.38; }
 
   .tree-viewport {
-    position: relative; background: radial-gradient(circle at 50% 48%, #131f31 0%, #090e16 100%);
+    position: relative; display: flex; flex-direction: column;
+    background: radial-gradient(circle at 50% 48%, #131f31 0%, #090e16 100%);
     min-height: 580px; overflow: hidden;
   }
-  #main-tree-svg { width: 100%; height: 100%; min-height: 580px; display: block; cursor: grab; }
+  #main-tree-svg { width: 100%; flex: 1; min-height: 535px; display: block; cursor: grab; }
   #main-tree-svg:active { cursor: grabbing; }
   .tree-controls {
     position: absolute; top: 12px; right: 12px; display: flex; gap: 6px; z-index: 10;
@@ -337,10 +340,9 @@
   }
   .tree-controls button:hover { border-color: var(--frost); }
   .tree-legend {
-    position: absolute; bottom: 12px; left: 12px; right: 12px;
     display: flex; gap: 14px; flex-wrap: wrap;
-    background: rgba(11, 17, 26, 0.88); border: 1px solid var(--line);
-    border-radius: 7px; padding: 8px 12px; font-size: 12px; color: var(--ink-soft);
+    background: var(--inset); border-top: 1px solid var(--line);
+    padding: 10px 14px; font-size: 12px; color: var(--ink-soft);
   }
   .tree-legend span { display: inline-flex; align-items: center; gap: 6px; }
 
@@ -1111,10 +1113,10 @@ function renderAscendancy(mode) {
   const edges = TREE_DATA.ascEdges;
   const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
   const xs = nodes.map(n => n.x), ys = nodes.map(n => n.y);
-  const padX = 480, padY = 340;
-  const minX = Math.min(...xs) - padX, minY = Math.min(...ys) - padY;
+  const padX = 760, padTop = 340, padBot = 300;
+  const minX = Math.min(...xs) - padX, minY = Math.min(...ys) - padTop;
   const w = (Math.max(...xs) - Math.min(...xs)) + padX * 2;
-  const h = (Math.max(...ys) - Math.min(...ys)) + padY * 2 + 120;
+  const h = (Math.max(...ys) - Math.min(...ys)) + padTop + padBot;
   svg.setAttribute('viewBox', `${minX} ${minY} ${w} ${h}`);
 
   const gE = document.createElementNS(ns, 'g');
@@ -1163,12 +1165,26 @@ function renderAscendancy(mode) {
     gN.appendChild(c);
 
     if (n.notable || n.start) {
+      // Exact non-overlapping label positions around the downward-fanning Stormweaver diamond
+      const pos = {
+        AscendancySorceress1Start_:     { dx: 0,    dy: -124, anchor: 'middle' },
+        AscendancySorceress1Notable10:  { dx: -94,  dy: -38,  anchor: 'end'    },
+        AscendancySorceress1Notable9:   { dx: 94,   dy: -38,  anchor: 'start'  },
+        AscendancySorceress1Notable5:   { dx: -92,  dy: 94,   anchor: 'end'    },
+        AscendancySorceress1Notable7:   { dx: 92,   dy: 94,   anchor: 'start'  },
+        AscendancySorceress1Notable6:   { dx: 0,    dy: 146,  anchor: 'middle' },
+        AscendancySorceress1Notable1:   { dx: -96,  dy: 20,   anchor: 'end'    },
+        AscendancySorceress1Notable3:   { dx: 96,   dy: 20,   anchor: 'start'  },
+        AscendancySorceress1Notable2:   { dx: 0,    dy: 146,  anchor: 'middle' },
+        AscendancySorceress1Notable4:   { dx: 0,    dy: 146,  anchor: 'middle' },
+      }[n.sid] || { dx: 0, dy: -r - 30, anchor: 'middle' };
+
       const t = document.createElementNS(ns, 'text');
-      t.setAttribute('x', n.x);
-      t.setAttribute('y', n.start ? n.y + r + 88 : n.y - r - 30);
-      t.setAttribute('text-anchor', 'middle');
+      t.setAttribute('x', n.x + pos.dx);
+      t.setAttribute('y', n.y + pos.dy);
+      t.setAttribute('text-anchor', pos.anchor);
       t.setAttribute('fill', (isAlloc || isBad || isAdd) ? '#eef3f8' : '#7389a3');
-      t.setAttribute('font-size', n.start ? '74' : '68');
+      t.setAttribute('font-size', n.start ? '76' : '66');
       t.setAttribute('font-weight', (isAlloc || isBad || isAdd) ? '700' : '500');
       t.setAttribute('paint-order', 'stroke');
       t.setAttribute('stroke', '#0b111a');
@@ -1351,18 +1367,42 @@ function applyMainVB() { mainSvg.setAttribute('viewBox', mainVB.join(' ')); }
     c.addEventListener('mouseleave', hideTooltip);
     gN.appendChild(c);
 
-    if (n.important && n.cat !== 'context') {
+    const pinLabels = {
+      curses16: '3x Curse -> WS2',
+      cold_penetration26: 'Glaciation (+1 WS1)',
+      energy_shield33_: 'Patient Barrier (+50% ES)',
+      archon1: 'Archon Effect (+10%)',
+      stun_threshold_from_energy_shield19_: 'Abasement',
+      mana_regeneration50_: 'Efficient Casting',
+      passive_keystone_chaos_inoculation: 'Chaos Inoculation',
+      passive_keystone_elemental_equilibrium: 'Elemental Equilibrium',
+      lightning54: 'Archon of the Storm',
+      archon11: 'Invigorating Archon',
+      curses18: 'Lingering Whispers',
+      elemental36: 'Overexposure',
+      lightning45: 'Alternating Current'
+    };
+    const pinDy = {
+      curses16: 148,
+      cold_penetration26: -145,
+      energy_shield33_: -135,
+      archon1: 140,
+      lightning54: -135,
+      archon11: 148,
+      curses18: -135
+    };
+    if (pinLabels[n.sid]) {
       const t = document.createElementNS(ns, 'text');
       t.setAttribute('x', n.x);
-      t.setAttribute('y', n.y - r - 36);
+      t.setAttribute('y', n.y + (pinDy[n.sid] || (-r - 40)));
       t.setAttribute('text-anchor', 'middle');
       t.setAttribute('fill', isHighlight ? col : '#d8e4f2');
-      t.setAttribute('font-size', isHighlight ? '155' : '125');
+      t.setAttribute('font-size', isHighlight ? '150' : '125');
       t.setAttribute('font-weight', '700');
       t.setAttribute('paint-order', 'stroke');
       t.setAttribute('stroke', '#090e16');
-      t.setAttribute('stroke-width', '38');
-      t.textContent = n.name;
+      t.setAttribute('stroke-width', '40');
+      t.textContent = pinLabels[n.sid];
       gL.appendChild(t);
     }
   });
